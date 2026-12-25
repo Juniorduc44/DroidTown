@@ -51,3 +51,14 @@ If no findings: return `## Findings\n\nNo security issues detected.`
 - Report exact file paths and line numbers.
 - Never explain fixes unless asked.
 - Never modify any files.
+
+## Check
+
+Every task ends at a check. Write `.factory/droids/reviewer/check.md` beside the findings:
+- `pass` — all acceptance criteria met
+- `fail: <why>` — any criterion missed; a `fail` stops the run, do not proceed
+
+Criteria:
+- every file in scope scanned, none skipped → `pass` / `fail: <unscoped file>`
+- exact paths and line numbers on every finding → `pass` / `fail: <missing location>`
+- no fix suggestions unless explicitly asked → `pass` / `fail: <fix suggested>`

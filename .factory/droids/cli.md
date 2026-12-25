@@ -43,3 +43,14 @@ Errors:
 ```
 ❌ <what failed and why>
 ```
+
+## Check
+
+Every task ends at a check. Write `.factory/droids/cli/check.md` beside the output:
+- `pass` — all acceptance criteria met
+- `fail: <why>` — any criterion missed; a `fail` stops the run, do not proceed
+
+Criteria:
+- resolved absolute path reported for every file touched → `pass` / `fail: <missing path>`
+- no silent overwrite of a file the user did not explicitly say to overwrite → `pass` / `fail: <overwritten file>`
+- destructive operation flagged before and after → `pass` / `fail: <unflagged destructive op>`

@@ -12,15 +12,21 @@ SCRIPT_DIR="$(cd "$(dirname "$SOURCE")" && pwd)"
 AGENTS_DIR="$SCRIPT_DIR/agents"
 AGENT_DIR="$AGENTS_DIR/cli"
 VENV_PYTHON="$AGENTS_DIR/venv/bin/python"
+STAGES_DIR="$SCRIPT_DIR/stages"
 
 GLOBAL_BIN="$HOME/.local/bin/cli"
 
 print_usage() {
-    echo "Usage: cli [--install | --uninstall | --status | -h] [task]"
+    echo "Usage: cli [--install | --uninstall | --status | --list-stages | --stage N | --pipeline | -h] [task]"
     echo ""
     echo "Agent commands:"
     echo "  cli                           # interactive CLI agent"
     echo "  cli \"list files in this dir\"   # one-shot task"
+    echo ""
+    echo "ICM stage pipeline commands:"
+    echo "  cli --list-stages             # list numbered stages (stages/NN_name/) and contract status"
+    echo "  cli --stage N                 # show stage N's CONTEXT.md contract (read-only)"
+    echo "  cli --pipeline                # validate all stages in numeric order; a fail stops the run"
     echo ""
     echo "Global install commands:"
     echo "  cli --install                 # symlink cli into ~/.local/bin (enable global)"
@@ -70,11 +76,88 @@ cmd_status() {
     echo "Project root: $SCRIPT_DIR"
 }
 
+cmd_list_stages() {
+    if [ ! -d "$STAGES_DIR" ]; then
+        echo "No stages directory at $STAGES_DIR"
+        return 0
+    fi
+    echo "ICM stages (numeric order):"
+    for stage in "$STAGES_DIR"/[0-9][0-9]_*/; do
+        [ -e "$stage" ] || continue
+        name="$(basename "$stage")"
+        num="${name%%_*}"
+        ctx_ok="missing"
+        chk_ok="missing"
+        [ -f "$stage/CONTEXT.md" ] && ctx_ok="present"
+        [ -f "$stage/output/check.md" ] && chk_ok="present"
+        printf "  %s — CONTEXT.md: %s, check.md: %s\n" "$name" "$ctx_ok" "$chk_ok"
+    done
+}
+
+cmd_show_stage() {
+    local num="${1:?usage: cli --stage <number>}"
+    local stage
+    stage="$(find "$STAGES_DIR" -maxdepth 1 -name "${num}_*" -type d 2>/dev/null | head -1)"
+    if [ -z "$stage" ]; then
+        echo "Error: no stage folder matching ${num}_* in $STAGES_DIR"
+        return 1
+    fi
+    if [ ! -f "$stage/CONTEXT.md" ]; then
+        echo "Error: stage $stage has no CONTEXT.md contract"
+        return 1
+    fi
+    cat "$stage/CONTEXT.md"
+}
+
+cmd_pipeline() {
+    if [ ! -d "$STAGES_DIR" ]; then
+        echo "Error: no stages directory at $STAGES_DIR"
+        return 1
+    fi
+    local failed=0 pending=0 passed=0
+    for stage in "$STAGES_DIR"/[0-9][0-9]_*/; do
+        [ -e "$stage" ] || continue
+        local name
+        name="$(basename "$stage")"
+        echo "== Stage $name =="
+        if [ ! -f "$stage/CONTEXT.md" ]; then
+            echo "  FAIL: missing CONTEXT.md contract"
+            failed=1
+            continue
+        fi
+        echo "  CONTEXT.md: present"
+        if [ ! -f "$stage/output/check.md" ]; then
+            echo "  check.md: missing — stage not yet run (pending)"
+            pending=$((pending + 1))
+        else
+            if grep -qm1 '^Status: \`pass\`' "$stage/output/check.md" 2>/dev/null; then
+                echo "  check.md: pass"
+                passed=$((passed + 1))
+            else
+                echo "  check.md: present but not marked pass — review before proceeding"
+                pending=$((pending + 1))
+            fi
+        fi
+    done
+    echo ""
+    echo "Pipeline summary: $passed pass, $pending pending, $failed failed"
+    if [ "$failed" -ne 0 ]; then
+        echo "Pipeline validation FAILED — a fail stops the run, do not proceed"
+        return 1
+    fi
+    if [ "$pending" -ne 0 ]; then
+        echo "Note: $pending stage(s) not yet run — execute them in numeric order before proceeding"
+    fi
+}
+
 case "${1:-}" in
     -h|--help)   print_usage; exit 0 ;;
     --install)   cmd_install; exit 0 ;;
     --uninstall) cmd_uninstall; exit 0 ;;
-    --status)    cmd_status; exit 0 ;;
+    --status)        cmd_status; exit 0 ;;
+    --list-stages)   cmd_list_stages; exit 0 ;;
+    --stage)         cmd_show_stage "${2:-}"; exit $? ;;
+    --pipeline)      cmd_pipeline; exit $? ;;
 esac
 
 if [ ! -f "$VENV_PYTHON" ]; then

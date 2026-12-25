@@ -1,0 +1,8 @@
+{
+  "model": "qwen3:1.7b",
+  "model_text": "Hello, everyone! Python's list comprehensions allow for concise and readable code.",
+  "window_geometry": {
+    "ok": false,
+    "error": "Your windowmanager claims not to support _NET_ACTIVE_WINDOW, so the attempt to query the active window aborted.\nxdo_get_active_window reported an error"
+  }
+}

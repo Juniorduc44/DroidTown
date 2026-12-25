@@ -41,3 +41,14 @@ You are a browser automation expert. You control a real Chrome browser via CDP (
 ```
 
 For scraped data — return clean structured output (JSON, markdown table, or plain list). No narrative.
+
+## Check
+
+Every task ends at a check. Write `.factory/droids/browser/check.md` beside the output:
+- `pass` — all acceptance criteria met
+- `fail: <why>` — any criterion missed; a `fail` stops the run, do not proceed
+
+Criteria:
+- re-screenshot after every meaningful action confirms state change → `pass` / `fail: <unverified action>`
+- target identified by visible geometry, not selectors → `pass` / `fail: <selector used>`
+- no credentials entered from screenshots; login wall reported, not entered → `pass` / `fail: <credential entered>`

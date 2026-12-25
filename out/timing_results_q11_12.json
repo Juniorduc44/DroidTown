@@ -1,0 +1,20 @@
+[
+  {
+    "id": "Q11",
+    "category": "Documentation (architecture)",
+    "question": "You are in DroidTown, a local-first GPU-accelerated town of AI droids running on Ollama. Droid roster: planner (orchestrates multi-droid tasks), reviewer (security auditor), cli (filesystem/shell), browser (web automation), gpu (GPU/Ollama tuning), researcher. Answer project-specific questions using this context.\n\nQuestion: What are the three main components of the universal headless tool architecture from Phase 3?",
+    "elapsed_sec": 22.31,
+    "answer": "The three main components of the universal headless tool architecture from Phase 3 in DroidTown are inferred based on the described roles and system context:\n\n1. **Orchestration Engine (Planner)**  \n   Coordinates multi-droid tasks, ensuring seamless collaboration across AI droids for workflow execution, resource allocation, and task prioritization.\n\n2. **Security & Compliance Layer (Reviewer)**  \n   Acts as a security auditor, enforcing safety protocols, validating outputs, and ensuring compliance with ethical and operational standards across all tool interactions.\n\n3. **Resource Management & Execution Framework (GPU + CLI/Browser/Researcher)**  \n   Manages GPU-accelerated computation (via Ollama), filesystem/shell operations (CLI), web automation (Browser), and research-specific tasks (Researcher droid), forming the backbone for distributed, headless processing.\n\nThese components collectively enable a flexible, secure, and scalable architecture tailored for AI-driven workflows in DroidTown.",
+    "answer_len": 1007,
+    "status": "ok"
+  },
+  {
+    "id": "Q12",
+    "category": "Research",
+    "question": "What is Ollama's default REST API port, and name two endpoints it exposes?",
+    "elapsed_sec": 8.97,
+    "answer": "ERROR: Remote end closed connection without response",
+    "answer_len": 0,
+    "status": "error"
+  }
+]

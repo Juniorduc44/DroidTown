@@ -1,0 +1,107 @@
+(venvChatBot) [docker-vscode] ~/Documents $ cli
+DroidTown runtime: Gemini  · Model: gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemma-4-26b-a4b-it, gemma-4-31b-it, gemini-flash-latest, gemini-flash-lite-latest, 
+gemini-pro-latest, gemini-2.5-pro, gemini-2.5-flash, gemini-2.5-flash-lite, gemini-2.5-flash-image, gemini-3-flash-preview, gemini-3.1-pro-preview, 
+gemini-3.1-pro-preview-customtools, gemini-3.1-flash-lite-preview, gemini-3.1-flash-lite, gemini-3-pro-image-preview, gemini-3-pro-image, nano-banana-pro-preview, 
+gemini-3.1-flash-image-preview, gemini-3.1-flash-image, gemini-3.1-flash-lite-image, gemini-nano-banana-2.1, gemini-nano-banana-3, gemini-3.5-flash, gemini-3.5-flash-lite, 
+gemini-omni-flash-preview, gemini-omni-1.1-flash, gemini-omni-1.2-flash, gemini-3.5-transcribe, gemini-3.6-flash, gemini-3.7-flash, gemini-3.8-flash, gemini-4-argon, 
+gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, gemini-helium, gemini-4-helium, lyria-3-clip-preview, lyria-3-pro-preview, lyria-3.5, lyria-4, gemini-3.1-flash-tts-preview, 
+gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts, gemini-robotics-er-2-preview, gemini-2.5-computer-use-preview-10-2025, gemini-transcribe-1, antigravity-preview-05-2026, 
+qwen3:14b, qwen3:1.7b, hunyuan3d-dit-v2-mv.safetensors, sd_xl_base_1.0.safetensors, ltx-2.3-22b-distilled-1.1_transformer_only_fp8_scaled.safetensors, 
+minimax_h3_fl2va_pruned_int8_convrot.safetensors, minimax_h3_ref2va_pruned_int8_convrot.safetensors, qwen_image_edit_2511_int8_convrot.safetensors, 
+ltx-2.3-spatial-upscaler-x2-1.1.safetensors, Singularity%20LTX-2.3%20%20OmniCine%20Preview%20v0.1.safetensors, ltx-2.3-22b-distilled-lora-1.1_fro90_ceil72_condsafe.safetensors, 
+ltx2.3-ic-subtitles-remove-general.safetensors, vh5tape.safetensors, ernie-image-prompt-enhancer.safetensors, gemma_3_12B_it_fp4_mixed.safetensors, 
+gemma_3_12B_it_fp8_e4m3fn.safetensors, ltx-2.3_text_projection_bf16.safetensors, qwen3vl_32b_minimax_h3_int8_convrot.safetensors, qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors, 
+qwen_2.5_vl_7b_fp8_scaled.safetensors, LTX23_audio_vae_bf16.safetensors, LTX23_video_vae_bf16.safetensors, flux2-vae.safetensors, minimax_h3_audio_vae_fp32.safetensors, 
+minimax_h3_video_vae_fp16.safetensors, qwen_image_vae.safetensors, taeltx2_3.safetensors, ltx-2.5-22b-distilled-UD-Q4_K_XL.gguf, LTX-2.5-gemma4-12b-text-encoder-Q4_K_M.gguf, 
+ltx-2.5-audio-vae-bf16.safetensors, ltx-2.5-video-vae-conv-bf16.safetensors, Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf, 
+Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00002-of-00002.gguf
+                                                🤖 AI backends discovered on this system                                                
+┏━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┓
+┃ #    ┃ Backend        ┃ Model                                                   ┃ Source                        ┃ Details            ┃
+┡━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━┩
+│ 1    │ gemini         │ gemini-2.5-flash-preview-tts (Google Gemini)            │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-2.5-pro-preview-tts (Google Gemini)              │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemma-4-26b-a4b-it (Google Gemini)                      │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemma-4-31b-it (Google Gemini)                          │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-flash-latest (Google Gemini)                     │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-flash-lite-latest (Google Gemini)                │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-pro-latest (Google Gemini)                       │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-2.5-pro (Google Gemini)                          │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-2.5-flash (Google Gemini)                        │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-2.5-flash-lite (Google Gemini)                   │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-2.5-flash-image (Google Gemini)                  │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3-flash-preview (Google Gemini)                  │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3.1-pro-preview (Google Gemini)                  │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3.1-pro-preview-customtools (Google Gemini)      │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3.1-flash-lite-preview (Google Gemini)           │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3.1-flash-lite (Google Gemini)                   │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3-pro-image-preview (Google Gemini)              │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3-pro-image (Google Gemini)                      │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ nano-banana-pro-preview (Google Gemini)                 │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3.1-flash-image-preview (Google Gemini)          │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3.1-flash-image (Google Gemini)                  │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3.1-flash-lite-image (Google Gemini)             │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-nano-banana-2.1 (Google Gemini)                  │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-nano-banana-3 (Google Gemini)                    │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3.5-flash (Google Gemini)                        │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3.5-flash-lite (Google Gemini)                   │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-omni-flash-preview (Google Gemini)               │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-omni-1.1-flash (Google Gemini)                   │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-omni-1.2-flash (Google Gemini)                   │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3.5-transcribe (Google Gemini)                   │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3.6-flash (Google Gemini)                        │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3.7-flash (Google Gemini)                        │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3.8-flash (Google Gemini)                        │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-4-argon (Google Gemini)                          │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-4-carbon (Google Gemini)                         │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-4-hydrogen (Google Gemini)                       │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-4-neon (Google Gemini)                           │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-helium (Google Gemini)                           │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-4-helium (Google Gemini)                         │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ lyria-3-clip-preview (Google Gemini)                    │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ lyria-3-pro-preview (Google Gemini)                     │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ lyria-3.5 (Google Gemini)                               │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ lyria-4 (Google Gemini)                                 │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3.1-flash-tts-preview (Google Gemini)            │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3.8-flash-tts (Google Gemini)                    │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-3.8-flash-lite-tts (Google Gemini)               │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-robotics-er-2-preview (Google Gemini)            │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-2.5-computer-use-preview-10-2025 (Google Gemini) │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ gemini-transcribe-1 (Google Gemini)                     │ env GEMINI_API_KEY            │                    │
+│      │ gemini         │ antigravity-preview-05-2026 (Google Gemini)             │ env GEMINI_API_KEY            │                    │
+│ 2    │ ollama         │ qwen3:14b (Ollama — already pulled)  [9.3 GB]           │ Ollama http://localhost:11434 │ 9.3 GB · ctx 40960 │
+│      │ ollama         │ qwen3:1.7b (Ollama — already pulled)  [1.4 GB]          │ Ollama http://localhost:11434 │ 1.4 GB · ctx 40960 │
+└──────┴────────────────┴─────────────────────────────────────────────────────────┴───────────────────────────────┴────────────────────┘
+
+Select AI for the cli droid (number, or Enter for #1): 2
+
+Using: gemini-2.5-pro-preview-tts (Google Gemini)
+
+╭────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ DroidTown CLI Droid                                                                                                                                                            │
+│ Type a task and press Enter. Type 'exit' to quit.                                                                                                                              │
+│ Token usage shown after each response.                                                                                                                                         │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+> can you see the directory we are in now>
+╭─────────────────────────────────────────────────────────────────────────────────── 📋 Task ────────────────────────────────────────────────────────────────────────────────────╮
+│ can you see the directory we are in now>                                                                                                                                       │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─────────────────────────────────────────────────────────────────────────────────── ❌ Error ───────────────────────────────────────────────────────────────────────────────────╮
+│ Error calling model 'gemini-2.5-pro-preview-tts' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please     │
+│ check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to:        │
+│ https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model:        │
+│ gemini-2.5-pro-tts, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for │
+│ metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-pro-tts, description: Generate content requests per minute limit    │
+│ exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests,  │
+│ limit: 0, model: gemini-2.5-pro-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease     │
+│ retry in 17h7m8.691034626s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini  │
+│ API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate       │
+│ content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric':                                                │
+│ 'generativelanguage.googleapis.com/generate_content_free_tier_input_token_count', 'quotaId': 'GenerateContentInputTokensPerModelPerMinute-FreeTier', 'quotaDimensions':        │
+│ {'location': 'global', 'model': 'gemini-2.5-pro-tts'}}, {'description': 'Generate content requests per minute limit exceeded on Free Tier. See                                 │
+│ https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId':                             │
+│ 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.5-pro-tts'}}, {'description': 'Generate content requests  │
+│ per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric':                                                                        │
+│ 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model':          │
+│ 'gemini-2.5-pro-tts', 'location': 'global'}}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '61628s'}]}}                                               │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯

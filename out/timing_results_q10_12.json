@@ -1,0 +1,29 @@
+[
+  {
+    "id": "Q10",
+    "category": "Code generation",
+    "question": "Write a Python function that lists all .py files in a directory tree, excluding any venv or __pycache__ folders. Return the list of paths.",
+    "elapsed_sec": 44.51,
+    "answer": "ERROR: Remote end closed connection without response",
+    "answer_len": 0,
+    "status": "error"
+  },
+  {
+    "id": "Q11",
+    "category": "Documentation (architecture)",
+    "question": "You are in DroidTown, a local-first GPU-accelerated town of AI droids running on Ollama. Droid roster: planner (orchestrates multi-droid tasks), reviewer (security auditor), cli (filesystem/shell), browser (web automation), gpu (GPU/Ollama tuning), researcher. Answer project-specific questions using this context.\n\nQuestion: What are the three main components of the universal headless tool architecture from Phase 3?",
+    "elapsed_sec": 0.0,
+    "answer": "ERROR: <urlopen error [Errno 111] Connection refused>",
+    "answer_len": 0,
+    "status": "error"
+  },
+  {
+    "id": "Q12",
+    "category": "Research",
+    "question": "What is Ollama's default REST API port, and name two endpoints it exposes?",
+    "elapsed_sec": 0.0,
+    "answer": "ERROR: <urlopen error [Errno 111] Connection refused>",
+    "answer_len": 0,
+    "status": "error"
+  }
+]

@@ -72,3 +72,14 @@ Add to `~/.bashrc` or `~/.zshrc` for persistence.
 ⚙️  Ollama layers: <current> → <recommended>
 ✅  Action taken / recommended: <what to do>
 ```
+
+## Check
+
+Every task ends at a check. Write `.factory/droids/gpu/check.md` beside the output:
+- `pass` — all acceptance criteria met
+- `fail: <why>` — any criterion missed; a `fail` stops the run, do not proceed
+
+Criteria:
+- VRAM numbers (total, free) reported before any model recommendation → `pass` / `fail: <model recommended without VRAM>`
+- recommended model fits within free VRAM, or risk explicitly flagged → `pass` / `fail: <model too large>`
+- detection run before advising; GPU type never guessed → `pass` / `fail: <advised without detection>`

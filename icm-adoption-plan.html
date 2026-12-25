@@ -1,0 +1,295 @@
+<title>ICM Adoption Plan — DroidTown</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Adopting the Interpretable Context Methodology (folder structure as agent architecture) into DroidTown. Thoughts on the terminal-to-terminal transcript, a numbered build-out plan mapped to droids, a contract template, a check discipline, and a walk-test checklist. A technical planning page for the DroidTown owner.">
+<style>
+/* Layout: single reading column, hero opens full-bleed through top strip, content column centered with side gutters. */
+:root {
+  --bg: #ffffff;
+  --fg: #14181b;
+  --accent: #0b6ef5;
+  --accent-ink: #ffffff;
+  --surface: #f4f6f8;
+  --border: #d9dde2;
+  --muted: #5b6570;
+  --success: #16a34a;
+  --warning: #d97706;
+  --critical: #dc2626;
+  --display-face: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --body-face: Inter, system-ui, -apple-system, sans-serif;
+  --mono-face: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1016;
+    --fg: #e8eef4;
+    --accent: #4aa3ff;
+    --accent-ink: #05121e;
+    --surface: #131a24;
+    --border: #2a333e;
+    --muted: #8a97a3;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1016;
+  --fg: #e8eef4;
+  --accent: #4aa3ff;
+  --accent-ink: #05121e;
+  --surface: #131a24;
+  --border: #2a333e;
+  --muted: #8a97a3;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body-face);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2vh 3vh;
+  min-width: 0;
+}
+a { color: var(--accent); text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3, h4 { font-family: var(--display-face); line-height: 1.25; text-wrap: balance; }
+h1 { font-size: 2.1rem; margin: 0 0 0.25rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.45rem; margin: 2.5rem 0 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+h3 { font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
+p { margin: 0 0 1rem; }
+ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+li { margin: 0.35rem 0; }
+code { font-family: var(--mono-face); font-size: 0.88em; background: var(--surface); padding: 0.12em 0.4em; border-radius: 4px; }
+pre { font-family: var(--mono-face); font-size: 0.85em; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.9em; }
+th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+th { background: var(--surface); font-family: var(--display-face); }
+td code, th code { font-size: 0.85em; }
+
+.hero {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3rem);
+  padding-bottom: 2.5rem;
+  background: linear-gradient(135deg, var(--accent) 0%, #2563eb 60%);
+  color: var(--accent-ink);
+}
+.hero-inner {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  max-width: 700px;
+}
+.hero h1 { color: var(--accent-ink); margin: 0; }
+.hero p { color: rgba(255,255,255,0.9); font-size: 1.1rem; margin: 0.75rem 0 0; }
+.hero .chip {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(255,255,255,0.45);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  font-family: var(--display-face);
+  font-size: 0.85rem;
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+.hero .chip:hover { background: rgba(255,255,255,0.25); }
+
+.col {
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.section { margin-bottom: 3rem; }
+.lead { font-size: 1.05rem; color: var(--muted); }
+
+.badge {
+  display: inline-block;
+  font-family: var(--display-face);
+  font-size: 0.75rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  margin-left: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.badge.droid { border-color: var(--accent); color: var(--accent); background: rgba(11,110,245,0.08); }
+
+.step {
+  border-left: 3px solid var(--border);
+  padding-left: 1rem;
+  margin: 1.25rem 0;
+  min-width: 0;
+}
+.step .step-head { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.4rem; }
+.step .num {
+  font-family: var(--display-face);
+  font-size: 1.5rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+.step h3 { margin: 0; font-size: 1.05rem; }
+.step .deps { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+.step p { margin: 0.4rem 0 0; }
+
+.quote {
+  border-left: 3px solid var(--border);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: var(--muted);
+  font-style: italic;
+}
+.quote cite { display: block; margin-top: 0.5rem; font-style: normal; font-size: 0.85rem; color: var(--muted); }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; min-width: 0; }
+.grid-2 > div { min-width: 0; }
+@media (max-width: 640px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+.card {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+.card h4 { margin: 0 0 0.5rem; font-size: 0.95rem; font-family: var(--display-face); }
+.small { font-size: 0.85rem; color: var(--muted); }
+.ok { color: var(--success); font-weight: 600; }
+.bad { color: var(--critical); font-weight: 600; }
+
+.check-list li { margin: 0.45rem 0; }
+</style>
+<main class="col">
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>ICM Adoption Plan — DroidTown</h1>
+      <p>Turning DroidTown into a super-effective town of AI droids using the Interpretable Context Methodology: folder structure as agent architecture, not fragile technical abstractions.</p>
+      <a class="chip" href="#walk-test">Skip to walk test &rarr;</a>
+    </div>
+  </header>
+
+  <div class="section lead">
+    <p><strong>Thesis.</strong> The goal of an agent or a skill is one thing: make sure a prompt enters the context window at the right time and in the right order. People treat skills and agents as features; they are really <em>code being run</em>. Markdown files are code. The chat window is the Unix terminal; the AI is the operating system that finds and runs those commands. Everything that had a "best way" became a tool or SDK; everything that required specific abstraction and opinion stayed in files, folders, and SOPs.</p>
+  </div>
+
+  <section class="section" id="thoughts">
+    <h2>Thoughts on the ICM transcript</h2>
+    <div class="quote">
+      "The goal of both an agent and a skill is one thing. Make sure that a prompt, a line of text enters the context window at the right time and in the right order."
+      <cite>terminal_to_terminal_transcript.txt — /home/coder/DroidTown/Documents/ICM_Guidance/</cite>
+    </div>
+    <p>DroidTown already instinctively builds this way. Each droid in <code>.factory/droids/</code> is a complete context slice — identity, tool list, rules, output format — one droid, one slice. <code>CLAUDE.md</code> is the entry file that loads the right slice. <code>context.md</code> is shared state. That is ICM in spirit.</p>
+    <p>The gaps where ICM can make DroidTown <em>super effective</em>:</p>
+    <ul>
+      <li><strong>No per-droid contracts.</strong> A droid slice states its rules but not its exact inputs, outputs, and check. ICM invariant 4: every working folder carries a <code>CONTEXT.md</code> contract (what it reads, what it does, what it writes, how it is checked).</li>
+      <li><strong>No check discipline.</strong> ICM invariant 6: every step ends at a check — a person, a script, or a small model — writing <code>check.md</code> (<code>pass</code> or <code>fail: &lt;why&gt;</code>) beside the output. A fail stops the run so a wrong turn is never amplified.</li>
+      <li><strong>Empty domain-skills shelf.</strong> <code>agent-workspace/domain-skills/</code> exists but is empty. ICM treats reusable discoveries as records copied from a template, each with a status line, in a generated <code>_index.md</code>.</li>
+      <li><strong>No walk test.</strong> ICM's defining validation: a cold agent with no memory must orient, act, and report status from the files alone. DroidTown has no equivalent gate.</li>
+      <li><strong>Risk of over-build.</strong> The Python agents/runtime could become exactly the fragile, model-replaceable technical solution ICM warns against. Files/folders/SOPs should stay the source of truth; code is the thin runner.</li>
+    </ul>
+  </section>
+
+  <section class="section" id="plan">
+    <h2>The build-out plan</h2>
+    <p>Numbered because order is information here — each stage's output feeds the next. Steps mapped to exactly one droid each, per the DroidTown registry.</p>
+
+    <div class="step">
+      <div class="step-head"><span class="num">1</span><h3>Gap audit: droid slices vs. ICM invariants <span class="badge droid">reviewer</span></h3></div>
+      <div class="deps">Serial — feeds step 2.</div>
+      <p>Scan <code>.factory/droids/*.md</code>, <code>CLAUDE.md</code>, and <code>context.md</code> against the ten ICM invariants (one folder one job, small entry file, numbering encodes order, per-folder <code>CONTEXT.md</code>, factory vs. product, check discipline, ~8 kB token load limit, linkable plain text, status on disk, instantiate by copying). Report the gap list: which droids lack contracts, where routing files carry content, where status isn't on disk.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="num">2</span><h3>Write the ICM contract template + apply to all six droid slices <span class="badge droid">planner</span> <span class="badge droid">cli</span></h3></div>
+      <div class="deps">Serial — depends on step 1.</div>
+      <p>Create <code>agent-workspace/_templates/droid-CONTEXT.md</code> (Inputs split working/reference, Process, Outputs, Check, Do NOT load list). Then write a <code>CONTEXT.md</code> inside each droid folder (<code>.factory/droids/reviewer/</code>, …) stating exact input paths, the job, the output, and the check. Routing files point at content; they never hold it.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="num">3</span><h3>Turn domain-skills into an ICM Record library <span class="badge droid">cli</span></h3></div>
+      <div class="deps">Parallel with step 4.</div>
+      <p>Populate <code>agent-workspace/domain-skills/_templates/record-template/</code> so every domain skill starts as a copy, not a blank page. Each record states its status in one line (<code>briefed &rarr; active &rarr; archived</code>). Generate <code>_index.md</code> from frontmatter statuses (never hand-edited). One home per fact; links beat copies.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="num">4</span><h3>Add the check discipline to every droid task <span class="badge droid">planner</span></h3></div>
+      <div class="deps">Parallel with step 3.</div>
+      <p>Every droid task writes <code>check.md</code> beside its output, first line <code>pass</code> or <code>fail: &lt;why&gt;</code>. A fail stops the run there. Droid slices gain a "Check" section in their contract naming who or what performs the check (person, script, small model).</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="num">5</span><h3>Scaffold a numbered Pipeline workspace for a repeatable workflow <span class="badge droid">cli</span></h3></div>
+      <div class="deps">Parallel with steps 3–4; depends on step 2 contracts.</div>
+      <p>Pick one repeating unit of work (e.g. the LLM end-user test phases, or a security scan → report pipeline). Build <code>stages/01_…/</code>, <code>stages/02_…/</code> each with its own <code>CONTEXT.md</code>, <code>references/</code>, and <code>output/</code>. A stage boundary sits where the person naturally pauses to check — correction is cheapest at the earliest check.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="num">6</span><h3>Run the walk test on CLAUDE.md + context.md <span class="badge droid">planner</span></h3></div>
+      <div class="deps">Serial — depends on steps 2–5.</div>
+      <p>Cold-agent validation: open the root entry file; can you answer "where am I" and "where do I go for task X" within the entry file plus at most two more reads? Can any working folder's contract be read top to bottom and understood without running anything? Is status stated purely from what exists on disk? Fix by splitting or moving files, never by adding explanation.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="num">7</span><h3>Wire ICM stages into the CLI entrypoint <span class="badge droid">cli</span></h3></div>
+      <div class="deps">Serial — depends on step 6.</div>
+      <p>Extend <code>cli</code> so it can run a numbered stage pipeline (<code>cli "run pipeline 03"</code>), not just one-shot tasks. The CLI resolves relative paths from the launch directory (<code>CLI_AGENT_CWD</code>) and invokes the matching droid slice + contract for each stage, writing <code>check.md</code> after each.</p>
+    </div>
+  </section>
+
+  <section class="section" id="parallel">
+    <h2>Sequence: parallel vs. serial</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h4>Serial (depends on the gap audit)</h4>
+        <p>1 → 2 → 6 → 7. The contract template must exist before droids get contracts; the walk test needs contracts and the record library in place; CLI integration is last.</p>
+      </div>
+      <div class="card">
+        <h4>Parallel (after step 2)</h4>
+        <p>Steps 3, 4, and 5 can run concurrently: record library, check discipline, and the first Pipeline workspace. The planner hands off to cli for file work, and reviewer does the audit first.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="walk-test">
+    <h2>Walk test (the gate)</h2>
+    <p>A cold agent, no memory of DroidTown, must pass all of these from files alone:</p>
+    <ol class="check-list">
+      <li>Open <code>CLAUDE.md</code> (or <code>AGENTS.md</code>). Answer "where am I" and "where do I go for the current task" within the entry file plus at most two more reads.</li>
+      <li>Pick any working folder. Does its <code>CONTEXT.md</code> name exact input paths, the job, the output, and the check?</li>
+      <li>Can status be stated purely from what exists on disk — including any <code>check.md</code> verdicts?</li>
+      <li>Is any routing file carrying content? Move it to a shelf; leave a one-line pointer.</li>
+      <li>Is any fact stored in two places? Pick one home; link from the other.</li>
+      <li>Does <code>links.py</code>-style path resolution pass — every link and contract input resolves?</li>
+      <li>Does one contract plus its inputs stay under about 8,000 tokens?</li>
+      <li>Is every broken invariant explained where it breaks (in the nearest <code>CONTEXT.md</code>)?</li>
+    </ol>
+    <p class="small">If a step fails, split or move files — do not add a "how to read this" note.</p>
+  </section>
+
+  <section class="section" id="next">
+    <h2>Recommended first move</h2>
+    <div class="card">
+      <h4>Start with step 1: the gap audit</h4>
+      <p>Have the <strong>reviewer</strong> audit <code>.factory/droids/</code>, <code>CLAUDE.md</code>, and <code>context.md</code> against the ICM invariants and return a gap list. That list becomes the backlog for steps 2–7, and it costs nothing to run now.</p>
+      <p class="small">Handoff → reviewer: "Audit .factory/droids/, CLAUDE.md, and context.md against the ten ICM invariants (one folder one job, small entry file, numbering encodes order, per-folder CONTEXT.md contract, factory vs product, check discipline, ~8k token load limit, linkable plain text, status on disk, instantiate by copying). Return a markdown gap list: which droids lack contracts, where routing files carry content, where status isn't on disk."</p>
+    </div>
+  </section>
+
+  <section class="section" id="sources">
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2603.16021" target="_blank" rel="noopener">Interpretable Context Methodology: Folder Structure as Agent Architecture (arXiv:2603.16021)</a> — Van Clief &amp; McDermott</li>
+      <li><a>file:///home/coder/aidata/gitStuff/icm-architect/SKILL.md</a> — ICM Architect skill (invariants, three primitives, five forms, walk test)</li>
+      <li><a>file:///home/coder/aidata/gitStuff/icm-architect/references/core.md</a> — five-layer context hierarchy, contract format, naming, library rules</li>
+      <li><a>file:///home/coder/aidata/gitStuff/icm-architect/references/forms.md</a> — Pipeline, Record library, Knowledge bundle, Context map, System map</li>
+      <li><a>file:///home/coder/DroidTown/Documents/ICM_Guidance/terminal_to_terminal_transcript.txt</a> — terminal-to-terminal transcript (skills/agents as code being run; chat window = terminal, AI = OS)</li>
+      <li><a>file:///home/coder/DroidTown/CLAUDE.md</a> — DroidTown project instructions and droid roster</li>
+      <li><a>file:///home/coder/DroidTown/context.md</a> — DroidTown shared state board</li>
+    </ul>
+  </section>
+</main>

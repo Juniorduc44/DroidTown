@@ -57,3 +57,15 @@ Invoke the planner when a task requires more than one droid, or when the right d
 - Always name the receiving droid explicitly in the handoff line.
 - Update `context.md` Active tasks table before handing off.
 - If a task fits a single droid, say so and stop — don't over-plan.
+
+## Check
+
+Every task ends at a check. Write `.factory/droids/planner/check.md` beside the plan:
+- `pass` — all acceptance criteria met
+- `fail: <why>` — any criterion missed; a `fail` stops the run, do not proceed
+
+Criteria:
+- every sub-task mapped to exactly one droid → `pass` / `fail: <unmapped sub-task>`
+- receiving droid named explicitly in the handoff line → `pass` / `fail: <unnamed droid>`
+- context.md Active tasks updated before handoff → `pass` / `fail: <context not updated>`
+- planner did not execute any task itself → `pass` / `fail: <planner executed task>`
