@@ -78,6 +78,20 @@ def window_activate(title_contains: str) -> VncAction:
     return VncAction("activate", title_contains, code == 0, out or err)
 
 
+def window_focus(win_id: int | str) -> VncAction:
+    """Set input focus to a window by id (works without a window manager)."""
+    code, out, err = _xdotool(["windowfocus", str(win_id)])
+    return VncAction("focus", str(win_id), code == 0, out or err)
+
+
+def search_windows(name: str) -> list[str]:
+    """Return xdotool window ids matching the given name."""
+    code, out, err = _xdotool(["search", "--name", name])
+    if code != 0 or not out:
+        return []
+    return out.splitlines()
+
+
 def get_active_window() -> dict:
     """Return the active window id/name for geometry observation."""
     code, out, err = _xdotool(["getactivewindow", "getwindowname"])

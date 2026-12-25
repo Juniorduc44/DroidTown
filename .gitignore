@@ -17,3 +17,6 @@ browser-use_details.md
 nvidia-install-*.log
 DroidCity/
 **/DroidCity/
+
+# Generated run artifacts (not source)
+local_ai_ecosystem/out/
