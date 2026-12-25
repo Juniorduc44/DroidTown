@@ -1,0 +1,10 @@
+DroidTown Local AI Ecosystem — architecture summary (derived from docs/architecture_01.md)
+Headless-first, model-agnostic, local-first, free-first, modular design.
+Components: droids (reviewer, cli, browser, gpu, planner, researcher) route through
+core/orchestrator to inference backends: Ollama localhost:11434 (qwen3:14b Q4_K_M,
+100% GPU offload via OLLAMA_NUM_GPU=-1, measured ~22.7 tok/s) and llama-server
+localhost:11435 (Qwen4-35B-A3B Q4_K_M GGUF, CPU-only, ~5 tok/s). Optional MCP
+layer under interfaces/mcp. Interfaces: cli at interfaces/cli. Knowledge/state at
+knowledge_base/ and state/. Ports: 11434 Ollama, 11435 llama-server, 8082 FCC-Claude
+proxy (preserved, untouched). Privacy: sensitive material stays local; no cloud
+transmission of screenshots, logs, or credentials without authorization.

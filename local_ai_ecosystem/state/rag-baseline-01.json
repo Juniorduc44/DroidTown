@@ -1,0 +1,161 @@
+{
+  "baseline_id": "rag-baseline-01",
+  "indexed_docs": 3,
+  "queries": [
+    {
+      "query": "qwen3:14b Q4_K_M VRAM tokens per second benchmark",
+      "elapsed_s": 0.0171,
+      "results": [
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/model_compatibility_01.md",
+          "score": 5.0147,
+          "snippet": "# Model Compatibility 01 \u2014 Local AI Ecosystem Phase 1  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md \u00a76  ## Verification method  Each candidate model verified against: identity (exact HuggingFace repo), license, architecture, supported runtime/quantization, file size/checksum behavior, VRAM fit on this workstation (16 GB), and measured runtime behavior. No assumption tha"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/capability_matrix_01.md",
+          "score": 4.8433,
+          "snippet": "# Capability Matrix 01 \u2014 DroidTown Local AI Ecosystem  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md, Phase 0  Legend: \u2705 available / \u26a0\ufe0f partial / \u274c unavailable / \ud83d\udeab blocked  | Capability | Status | Detail | |---|---|---| | Ollama chat (qwen3:1.7b) | \u2705 | localhost:11434, responsive | | Large model serving (Qwen 4 35B Q4_K_M) | \u26a0\ufe0f | localhost:11435 via llama-server, CPU-onl"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/research_01.md",
+          "score": 3.8148,
+          "snippet": "# Research 01 \u2014 Local AI Ecosystem Phase 1  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md \u00a75   **Method:** Canonical sources only (HuggingFace model cards, GitHub repos). No assumptions.  ## 1. Candidate models  ### Qwen4-35B-A3B (initial candidate, already deployed locally)  | Property | Value | |---|---| | Canonical repo | Qwen/Qwen4-35B-A3B (base) | | Evaluated GGUF |"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/hardware_audit_01.md",
+          "score": 2.6384,
+          "snippet": "# Hardware Audit 01 \u2014 DroidTown Local AI Ecosystem  **Date:** 2026-12-25   **Scope:** Headless Debian host (DroidTown project) \u2014 non-destructive read-only audit   **Directive:** local_ai_ecosystem_directive_01.md, Phase 0  ## 1. Operating system  | Property | Value | |---|---| | OS | Debian GNU/Linux 13 (trixie) | | Kernel | Linux 56a6a82133c2 7.2.15-76070215-generic | | Shell | zsh |  ## 2. CPU  "
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/architecture_01.md",
+          "score": 2.2606,
+          "snippet": "# Architecture 01 \u2014 Local AI Ecosystem Phase 1  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md \u00a75, \u00a77  ## Design principles  Headless-first, model-agnostic, local-first, free-first, modular, measured improvement, reversibility/security. Core tools accessible via CLI/API; MCP is an optional integration layer, not mandatory.  ## Component diagram (text)  ``` \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+        }
+      ]
+    },
+    {
+      "query": "headless Blender render GPU unavailable CPU only",
+      "elapsed_s": 0.0167,
+      "results": [
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/capability_matrix_01.md",
+          "score": 3.1666,
+          "snippet": "# Capability Matrix 01 \u2014 DroidTown Local AI Ecosystem  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md, Phase 0  Legend: \u2705 available / \u26a0\ufe0f partial / \u274c unavailable / \ud83d\udeab blocked  | Capability | Status | Detail | |---|---|---| | Ollama chat (qwen3:1.7b) | \u2705 | localhost:11434, responsive | | Large model serving (Qwen 4 35B Q4_K_M) | \u26a0\ufe0f | localhost:11435 via llama-server, CPU-onl"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/hardware_audit_01.md",
+          "score": 2.8218,
+          "snippet": "# Hardware Audit 01 \u2014 DroidTown Local AI Ecosystem  **Date:** 2026-12-25   **Scope:** Headless Debian host (DroidTown project) \u2014 non-destructive read-only audit   **Directive:** local_ai_ecosystem_directive_01.md, Phase 0  ## 1. Operating system  | Property | Value | |---|---| | OS | Debian GNU/Linux 13 (trixie) | | Kernel | Linux 56a6a82133c2 7.2.15-76070215-generic | | Shell | zsh |  ## 2. CPU  "
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/implementation_plan_01.md",
+          "score": 1.6022,
+          "snippet": "# Implementation Plan 01 \u2014 Local AI Ecosystem Phase 1+  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md \u00a75   **Status:** Plan saved; implementation begins immediately (Phase 2). Checkpoint: state/checkpoint_01.json.  ## Phase summary  | Phase | Name | Status | Entry criteria | |---|---|---|---| | 0 | Hardware/environment audit | COMPLETE | docs/hardware_audit_01.md, capabi"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/architecture_01.md",
+          "score": 1.4974,
+          "snippet": "# Architecture 01 \u2014 Local AI Ecosystem Phase 1  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md \u00a75, \u00a77  ## Design principles  Headless-first, model-agnostic, local-first, free-first, modular, measured improvement, reversibility/security. Core tools accessible via CLI/API; MCP is an optional integration layer, not mandatory.  ## Component diagram (text)  ``` \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/research_01.md",
+          "score": 1.4803,
+          "snippet": "# Research 01 \u2014 Local AI Ecosystem Phase 1  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md \u00a75   **Method:** Canonical sources only (HuggingFace model cards, GitHub repos). No assumptions.  ## 1. Candidate models  ### Qwen4-35B-A3B (initial candidate, already deployed locally)  | Property | Value | |---|---| | Canonical repo | Qwen/Qwen4-35B-A3B (base) | | Evaluated GGUF |"
+        }
+      ]
+    },
+    {
+      "query": "VNC x11vnc Xvfb display automation safety rules",
+      "elapsed_s": 0.0196,
+      "results": [
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/implementation_plan_01.md",
+          "score": 2.82,
+          "snippet": "# Implementation Plan 01 \u2014 Local AI Ecosystem Phase 1+  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md \u00a75   **Status:** Plan saved; implementation begins immediately (Phase 2). Checkpoint: state/checkpoint_01.json.  ## Phase summary  | Phase | Name | Status | Entry criteria | |---|---|---|---| | 0 | Hardware/environment audit | COMPLETE | docs/hardware_audit_01.md, capabi"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/baseline_test_plan_01.md",
+          "score": 2.7263,
+          "snippet": "# Baseline Test Plan 01 \u2014 DroidTown Local AI Ecosystem  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md, Phase 0   **Goal:** Verify every component of the current system works end-to-end before changes are made. All tests non-destructive, run from /home/coder/DroidTown unless noted.  ## Test groups  ### T1 \u2014 Entry points | ID | Test | Expected | Pass/Fail | |---|---|---|--"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/capability_matrix_01.md",
+          "score": 1.7128,
+          "snippet": "# Capability Matrix 01 \u2014 DroidTown Local AI Ecosystem  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md, Phase 0  Legend: \u2705 available / \u26a0\ufe0f partial / \u274c unavailable / \ud83d\udeab blocked  | Capability | Status | Detail | |---|---|---| | Ollama chat (qwen3:1.7b) | \u2705 | localhost:11434, responsive | | Large model serving (Qwen 4 35B Q4_K_M) | \u26a0\ufe0f | localhost:11435 via llama-server, CPU-onl"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/research_01.md",
+          "score": 1.5246,
+          "snippet": "# Research 01 \u2014 Local AI Ecosystem Phase 1  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md \u00a75   **Method:** Canonical sources only (HuggingFace model cards, GitHub repos). No assumptions.  ## 1. Candidate models  ### Qwen4-35B-A3B (initial candidate, already deployed locally)  | Property | Value | |---|---| | Canonical repo | Qwen/Qwen4-35B-A3B (base) | | Evaluated GGUF |"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/hardware_audit_01.md",
+          "score": 1.3358,
+          "snippet": "# Hardware Audit 01 \u2014 DroidTown Local AI Ecosystem  **Date:** 2026-12-25   **Scope:** Headless Debian host (DroidTown project) \u2014 non-destructive read-only audit   **Directive:** local_ai_ecosystem_directive_01.md, Phase 0  ## 1. Operating system  | Property | Value | |---|---| | OS | Debian GNU/Linux 13 (trixie) | | Kernel | Linux 56a6a82133c2 7.2.15-76070215-generic | | Shell | zsh |  ## 2. CPU  "
+        }
+      ]
+    },
+    {
+      "query": "orchestrator sensitive task kinds fallback CPU model",
+      "elapsed_s": 0.0279,
+      "results": [
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/implementation_plan_01.md",
+          "score": 5.9976,
+          "snippet": "# Implementation Plan 01 \u2014 Local AI Ecosystem Phase 1+  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md \u00a75   **Status:** Plan saved; implementation begins immediately (Phase 2). Checkpoint: state/checkpoint_01.json.  ## Phase summary  | Phase | Name | Status | Entry criteria | |---|---|---|---| | 0 | Hardware/environment audit | COMPLETE | docs/hardware_audit_01.md, capabi"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/architecture_01.md",
+          "score": 2.7355,
+          "snippet": "# Architecture 01 \u2014 Local AI Ecosystem Phase 1  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md \u00a75, \u00a77  ## Design principles  Headless-first, model-agnostic, local-first, free-first, modular, measured improvement, reversibility/security. Core tools accessible via CLI/API; MCP is an optional integration layer, not mandatory.  ## Component diagram (text)  ``` \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/research_01.md",
+          "score": 2.6791,
+          "snippet": "# Research 01 \u2014 Local AI Ecosystem Phase 1  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md \u00a75   **Method:** Canonical sources only (HuggingFace model cards, GitHub repos). No assumptions.  ## 1. Candidate models  ### Qwen4-35B-A3B (initial candidate, already deployed locally)  | Property | Value | |---|---| | Canonical repo | Qwen/Qwen4-35B-A3B (base) | | Evaluated GGUF |"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/model_compatibility_01.md",
+          "score": 0.2599,
+          "snippet": "# Model Compatibility 01 \u2014 Local AI Ecosystem Phase 1  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md \u00a76  ## Verification method  Each candidate model verified against: identity (exact HuggingFace repo), license, architecture, supported runtime/quantization, file size/checksum behavior, VRAM fit on this workstation (16 GB), and measured runtime behavior. No assumption tha"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/capability_matrix_01.md",
+          "score": 0.2477,
+          "snippet": "# Capability Matrix 01 \u2014 DroidTown Local AI Ecosystem  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md, Phase 0  Legend: \u2705 available / \u26a0\ufe0f partial / \u274c unavailable / \ud83d\udeab blocked  | Capability | Status | Detail | |---|---|---| | Ollama chat (qwen3:1.7b) | \u2705 | localhost:11434, responsive | | Large model serving (Qwen 4 35B Q4_K_M) | \u26a0\ufe0f | localhost:11435 via llama-server, CPU-onl"
+        }
+      ]
+    },
+    {
+      "query": "Muse Glimmer 1.5 30B quantization VRAM fit",
+      "elapsed_s": 0.0238,
+      "results": [
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/model_compatibility_01.md",
+          "score": 7.3013,
+          "snippet": "# Model Compatibility 01 \u2014 Local AI Ecosystem Phase 1  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md \u00a76  ## Verification method  Each candidate model verified against: identity (exact HuggingFace repo), license, architecture, supported runtime/quantization, file size/checksum behavior, VRAM fit on this workstation (16 GB), and measured runtime behavior. No assumption tha"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/research_01.md",
+          "score": 6.0646,
+          "snippet": "# Research 01 \u2014 Local AI Ecosystem Phase 1  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md \u00a75   **Method:** Canonical sources only (HuggingFace model cards, GitHub repos). No assumptions.  ## 1. Candidate models  ### Qwen4-35B-A3B (initial candidate, already deployed locally)  | Property | Value | |---|---| | Canonical repo | Qwen/Qwen4-35B-A3B (base) | | Evaluated GGUF |"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/architecture_01.md",
+          "score": 2.1913,
+          "snippet": "# Architecture 01 \u2014 Local AI Ecosystem Phase 1  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md \u00a75, \u00a77  ## Design principles  Headless-first, model-agnostic, local-first, free-first, modular, measured improvement, reversibility/security. Core tools accessible via CLI/API; MCP is an optional integration layer, not mandatory.  ## Component diagram (text)  ``` \u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/capability_matrix_01.md",
+          "score": 2.1599,
+          "snippet": "# Capability Matrix 01 \u2014 DroidTown Local AI Ecosystem  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md, Phase 0  Legend: \u2705 available / \u26a0\ufe0f partial / \u274c unavailable / \ud83d\udeab blocked  | Capability | Status | Detail | |---|---|---| | Ollama chat (qwen3:1.7b) | \u2705 | localhost:11434, responsive | | Large model serving (Qwen 4 35B Q4_K_M) | \u26a0\ufe0f | localhost:11435 via llama-server, CPU-onl"
+        },
+        {
+          "path": "/home/coder/DroidTown/local_ai_ecosystem/docs/implementation_plan_01.md",
+          "score": 1.8522,
+          "snippet": "# Implementation Plan 01 \u2014 Local AI Ecosystem Phase 1+  **Date:** 2026-12-25   **Directive:** local_ai_ecosystem_directive_01.md \u00a75   **Status:** Plan saved; implementation begins immediately (Phase 2). Checkpoint: state/checkpoint_01.json.  ## Phase summary  | Phase | Name | Status | Entry criteria | |---|---|---|---| | 0 | Hardware/environment audit | COMPLETE | docs/hardware_audit_01.md, capabi"
+        }
+      ]
+    }
+  ]
+}

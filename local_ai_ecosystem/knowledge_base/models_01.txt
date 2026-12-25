@@ -1,0 +1,11 @@
+DroidTown Local AI Ecosystem — model compatibility summary (derived from docs/model_compatibility_01.md)
+qwen3:14b Q4_K_M (Ollama library, digest bdbd181c33f2, 9.3 GB blob): deployed Phase 2 on
+Ollama:11434, 100% GPU offload, 9.3 GB VRAM, TTFT 10.3 s, ~22.7 tok/s approx, GPU util 99%,
+50.8 C. Measured vs Qwen4-35B-A3B CPU baseline ~5 tok/s (approx 4.5x speedup).
+Qwen4-35B-A3B Q4_K_M (AtomicChat GGUF, 2 shards, 38.5 GB, 56.4B params, MoE qwen4exp,
+Apache-2.0): CPU-only via llama-server:11435, ~5 tok/s, 0% GPU, ~124 MiB VRAM measured;
+kept for heavy reasoning on demand, never co-resident with another large model.
+Muse Glimmer 1.5 30B (unsloth GGUF, dense + vision encoder, ~29.6B, Apache-2.0): evaluated,
+deferred — 15.7 GB UD-Q4_K_XL leaves no KV-cache headroom on 16 GB VRAM.
+Load/unload policy: one large model (>=10 GB) at a time. Rejected: vLLM, QLoRA/Unsloth
+fine-tuning (no PyTorch/CUDA toolkit), dual large residency.

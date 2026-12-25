@@ -1,0 +1,14 @@
+DroidTown Local AI Ecosystem — routing policy and ops runbook (derived from core/orchestrator.py and context.md)
+Routing: extract/summarize/code/cli_automation/default -> Ollama qwen3:14b (GPU);
+reasoning -> llama-server Qwen4-35B (CPU, on demand). Sensitive kinds (code,
+cli_automation, extract) never silently fall back to the CPU model; any fallback is
+recorded explicitly. Ollama client reads message content, falling back to the qwen3
+'thinking' field when content is empty. Structured() extraction strips ```json fences
+and prepends a JSON-only system prompt.
+Entrypoints (run from repo root): ./scan (security audit), ./cli (filesystem/shell),
+./browser (browser automation), ./gpu-optimize (Ollama GPU tuning), ./setup.sh
+(one-click setup: venv at agents/venv, requirements at agents/requirements.txt +
+root requirements.txt). Ollama GPU env: OLLAMA_NUM_GPU=-1, OLLAMA_FLASH_ATTENTION=1,
+OLLAMA_KV_CACHE_TYPE=q8_0. VNC stack: Xvfb :99 + x11vnc :5900 (localhost, nopw).
+Blender 5.3.1 headless: blender --background --factory-startup --python-exit-code 1
+--python <script> (CPU render only). Python 3.13.5 venv at agents/venv.
