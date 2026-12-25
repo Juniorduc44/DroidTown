@@ -5,7 +5,7 @@ Shared state visible to all droids and Claude Code. Updated by droids after comp
 ## Active tasks
 
 - Qwen 4 35B local tuning: COMPLETE — AtomicChat Q4_K_M GGUF (2 shards, ~36 GB) at ~/aidata/models/; served via llama-server on :11435 (Ollama `ollama create` blocked by split-GGUF shard-count bug); 9-run temperature matrix (0.3/0.7/1.0 × 3 prompts) executed and logged; summary at tools/logs/tune-summary-20261225-091742.json
-- Local AI Ecosystem directive Phases 0-10: Phase 0 COMPLETE (hardware audit, capability matrix, baseline test plan, all tests pass); Phase 1 COMPLETE — docs/research_01.md, model_compatibility_01.md, architecture_01.md, implementation_plan_01.md written; Qwen 4 35B CPU-only confirmed; no PyTorch/CUDA toolkit — gaps logged. Phase 2 IN PROGRESS — pulling qwen3:14b into Ollama :11434 for GPU-accelerated primary inference.
+- Local AI Ecosystem directive Phases 0-10: Phase 0 COMPLETE (hardware audit, capability matrix, baseline test plan, all tests pass); Phase 1 COMPLETE — docs/research_01.md, model_compatibility_01.md, architecture_01.md, implementation_plan_01.md written; Qwen 4 35B CPU-only confirmed; no PyTorch/CUDA toolkit — gaps logged. Phase 2 COMPLETE — qwen3:14b Q4_K_M on Ollama :11434 with OLLAMA_NUM_GPU=-1: 100% GPU, 9.3 GB VRAM, ~22.7 tok/s (≈4.5× vs Qwen4-35B CPU baseline ~5 tok/s); benchmark at local_ai_ecosystem/state/qwen3-14b-benchmark-01.json. Phase 3 IN PROGRESS — universal headless tool architecture.
 
 ## Last droid activity
 
@@ -15,7 +15,7 @@ Shared state visible to all droids and Claude Code. Updated by droids after comp
 | cli | Built ./setup.sh one-click setup: venv at agents/venv, deps at agents/requirements.txt + root requirements.txt, global cli/browser installs; ./cli, ./scan, ./browser, ./gpu-optimize all launch from root; global cli works from any folder | idle | setup.sh, requirements.txt, agents/venv |
 | browser | — | idle | — |
 | gpu | Verified GPU detection (NVIDIA GeForce RTX 4090 Laptop GPU, CUDA available, recommended qwen3:14b/llama3.1:13b/mistral:12b) | idle | agents/shared/gpu_detect.py |
-| planner | Local AI Ecosystem directive Phase 0 complete + Phase 1 complete (research/architecture/implementation plan docs written); Phase 2 model deployment in progress: pulling qwen3:14b into Ollama :11434 | in progress | local_ai_ecosystem/ |
+| planner | Local AI Ecosystem directive Phases 0-2 complete; Phase 2 benchmark: qwen3:14b GPU 100%, ~22.7 tok/s; Phase 3 universal headless tool architecture in progress | in progress | local_ai_ecosystem/ |
 | researcher | — | idle | — |
 
 ## Environment snapshot

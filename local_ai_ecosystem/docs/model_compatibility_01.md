@@ -30,14 +30,16 @@ Each candidate model verified against: identity (exact HuggingFace repo), licens
 | VRAM fit | ⚠️ 15.7 GB weights leaves no KV-cache headroom on 16 GB VRAM → not practical for GPU offload |
 | Status | Evaluated; deferred. Reconsider only for a measured vision-language need (e.g. Blender render review via VNC) |
 
-## Model 3 — qwen3:14b Q4_K_M (to deploy, Phase 2)
+## Model 3 — qwen3:14b Q4_K_M (deployed Phase 2)
 
 | Check | Result |
 |---|---|
 | Identity | qwen3:14b via Ollama library |
 | Runtime/quantization | Ollama, Q4_K_M (~8.6 GB weights) |
 | VRAM fit | ✅ ~8.6 GB + KV cache < 15.5 GB free VRAM |
-| Status | Pull into Ollama in Phase 2; measure GPU tok/s |
+| Status | ✅ Deployed Phase 2 — Ollama:11434, OLLAMA_NUM_GPU=-1, 100% GPU offload |
+| Measured | 9.3 GB VRAM used, TTFT 10.3 s, ~22.7 tok/s (whitespace-split approx; true tok/s higher), GPU util 99%, 50.8 °C |
+| Comparison | Qwen4-35B CPU baseline ~5 tok/s, 0% GPU → qwen3:14b GPU ≈4.5× faster generation |
 
 ## Embedding model (RAG, optional)
 

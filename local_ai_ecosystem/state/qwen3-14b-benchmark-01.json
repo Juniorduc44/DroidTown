@@ -1,0 +1,20 @@
+{
+  "benchmark_id": "qwen3-14b-benchmark-01",
+  "date": "2026-12-25",
+  "model": "qwen3:14b",
+  "source": "Ollama library (bdbd181c33f2, 9.3 GB, Q4_K_M GGUF)",
+  "runtime": "Ollama localhost:11434 (llama.cpp backend), OLLAMA_NUM_GPU=-1, OLLAMA_FLASH_ATTENTION=1, OLLAMA_KV_CACHE_TYPE=q8_0",
+  "hardware": "NVIDIA GeForce RTX 4090 Laptop GPU, 16376 MiB VRAM, driver 620.85.02",
+  "gpu_offload": "100% GPU (llamaserver/llama.cpp runner), confirmed via ollama ps",
+  "prompt": "Explain the difference between CPU and GPU inference for local LLMs, including memory bandwidth constraints and KV cache impact, in about 250 words. (148 chars)",
+  "num_predict": 400,
+  "ttft_s": 10.345,
+  "elapsed_s": 17.509,
+  "tokens_approx_whitespace_split": 398,
+  "tok_s_approx": 22.731,
+  "vram_used_mb": 9326,
+  "vram_total_mb": 16376,
+  "gpu_util_percent": 99,
+  "temp_c": 50.83,
+  "note": "tokens are whitespace-split word counts, not true tokenizer tokens; true tok/s is higher. Comparison baseline: Qwen4-35B-A3B Q4_K_M CPU-only via llama-server:11435 ~5 tok/s, 0% GPU, 124 MiB VRAM."
+}
