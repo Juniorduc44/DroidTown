@@ -1,0 +1,1109 @@
+[00:00:00] So, Alibaba just released Qwen 4 35B A3B
+[00:00:03] and within a few hours there has been
+[00:00:06] many obliterated and uncensored versions
+[00:00:08] of this model. And that's because this
+[00:00:10] is by far the best obliterated model you
+[00:00:13] can actually run locally. You can run it
+[00:00:14] fully on your laptop and this is exactly
+[00:00:16] what I'm going to show you in this
+[00:00:17] video. So, I'll show you why it's the
+[00:00:18] most model, how you can run it no matter
+[00:00:20] how much RAM you have. I'll also show
+[00:00:22] you a few real valuable ethical use
+[00:00:24] cases for unrestricted or obliterated
+[00:00:26] models because a lot of people still
+[00:00:27] don't know how to use them. And I'll
+[00:00:29] also show you the easiest way to run
+[00:00:31] them no matter what GPU or hardware you
+[00:00:33] have. So, first of all, who am I? Well,
+[00:00:34] my name is David and I'm one of the
+[00:00:36] first people to cover uncensored models
+[00:00:38] and fine-tuning on YouTube since early
+[00:00:40] 2024. And since then, I've tested
+[00:00:42] basically all of them from Llama 3 to
+[00:00:44] DeepSeek V4 1 Flash to GLM to the Qwen
+[00:00:47] models. And the uncensored videos I've
+[00:00:48] made over the past 3 years have gathered
+[00:00:50] over 1.4 million views and some of them
+[00:00:53] were taken down because, you know, this
+[00:00:54] is what the big labs don't want you to
+[00:00:56] know how to run your stuff locally and
+[00:00:58] how you can ask any question out there.
+[00:01:00] Now, I do have to warn you though, these
+[00:01:01] models will answer basically anything.
+[00:01:03] So, make sure to use it in a legal and
+[00:01:05] ethical way. Now, you might be thinking,
+[00:01:06] okay, David, but why the 35B? Isn't
+[00:01:09] there a bigger model? Isn't there a 300
+[00:01:10] billion like DeepSeek V4 1 Flash? Well,
+[00:01:12] first of all, Qwen 4 is a family of
+[00:01:14] models, right? So, it comes with Qwen 4
+[00:01:16] Max, which is nearly 3 trillion
+[00:01:17] parameters. But always in every time
+[00:01:20] Qwen or, you know, any other open source
+[00:01:21] models releases a new family of models,
+[00:01:24] the most popular one is the smallest
+[00:01:26] ones usually, right? 45B, 20B, 7B, 8B.
+[00:01:29] And that's because those are the ones
+[00:01:30] you can run on your laptop, on your
+[00:01:31] MacBook, on your Mac Studio, on your
+[00:01:34] home box, on a single GPU, right? That's
+[00:01:36] why Qwen 4 45B already has 7.4 million
+[00:01:40] downloads on its first day. So, the most
+[00:01:42] downloaded models are always the ones
+[00:01:43] people can actually run and they can
+[00:01:45] actually use it fully privately with no
+[00:01:47] usage limits. And if you use the
+[00:01:48] obliterated version, you can ask it
+[00:01:50] anything. It's unrestricted. Now, how
+[00:01:52] fast does it take to make an obliterated
+[00:01:54] model, right? 2 years ago, it was, you
+[00:01:56] know, a couple of weeks. Last year,
+[00:01:57] maybe a couple of days. Now, there was
+[00:01:59] uncensored build literally in under two
+[00:02:01] hours. So, people always raced to make a
+[00:02:04] uncensored ablated version anytime
+[00:02:06] there's a new open weights model so that
+[00:02:07] it can answer anything. And for Qwen,
+[00:02:08] the record was literally under two
+[00:02:10] hours, which I'm pretty sure is the
+[00:02:11] record for any open weights model. We
+[00:02:13] saw Pliny post Qwen for Liberated. We
+[00:02:15] saw LLaVA OS post Qwen for 45B. A 3B
+[00:02:18] obliterated. We saw Atomic post the
+[00:02:21] uncensored that runs on 16 GB of RAM.
+[00:02:24] So, no longer do you need 64 or 128 GB
+[00:02:27] of RAM, which obviously the more RAM you
+[00:02:29] have, the faster it it will run. There's
+[00:02:30] these quantizations and with models like
+[00:02:32] Gemini 4 Neon, you can take any open
+[00:02:34] weights model and basically tell it,
+[00:02:36] make this run on my hardware. And Neon
+[00:02:38] will just keep going, keep optimizing
+[00:02:40] until it runs on your hardware. And
+[00:02:41] that's exactly what I'm going to show
+[00:02:42] you in this video as well. So, coming
+[00:02:44] up, I'll show you which of these
+[00:02:45] versions you actually need depending on
+[00:02:46] your computer, your specs, and your
+[00:02:48] desired tokens per second, how to set it
+[00:02:50] up and get it running in the simplest
+[00:02:51] way possible because a lot of people are
+[00:02:52] confused which model to use, which
+[00:02:54] inference engine to use, which harness
+[00:02:55] to use, and where to download it. First,
+[00:02:57] let's look at the benchmarks because
+[00:02:58] this is really an incredible model. You
+[00:03:00] can see how it compares to other models
+[00:03:02] of similar size, namely Qwen 3.8 Flash
+[00:03:05] Next, which actually that that one is a
+[00:03:07] lot bigger. Qwen 3.8 Flash Next has
+[00:03:09] about 108 billion parameters. So, you
+[00:03:12] can see that this Qwen 4 model is
+[00:03:15] literally matching it, beating it on
+[00:03:16] some benchmarks. On some, it's a bit
+[00:03:18] worse. Also, IncLink 2 Mini, which is a
+[00:03:20] very new entrant to this arena, also
+[00:03:23] quite unexpected American open weights
+[00:03:25] model, not as good. So, you can see that
+[00:03:26] China is still winning when it comes to
+[00:03:28] open weights models by quite a big
+[00:03:29] margin. So, in fact, this model is
+[00:03:31] incredible. So, Artificial Analysis
+[00:03:33] ranks it number one for this category of
+[00:03:35] models under 150B. It's five points
+[00:03:37] ahead of the next one and it only uses
+[00:03:38] three parameters like at once, right?
+[00:03:40] So, basically when you see A 3B, that's
+[00:03:42] the active parameters. So, 45B is the
+[00:03:45] total parameter size, but it's running
+[00:03:46] only 3 billion at once basically at a
+[00:03:49] single time, which means it's fast and
+[00:03:51] cheap. It costs only 0.55 per task on
+[00:03:53] this benchmark, which is roughly six
+[00:03:55] times less than Qwen 3 27B. So, let me
+[00:03:58] put that into perspective. It's a lot
+[00:03:59] smarter than Qwen 3.8 27B and it's
+[00:04:02] roughly six times more efficient. So,
+[00:04:05] this is an incredible achievement coming
+[00:04:07] from Alibaba. Also, it's smarter than
+[00:04:09] Opus 4.8. Think about that for a second.
+[00:04:10] Opus 4.8 was literally the best model
+[00:04:13] like 9 10 months ago, and this is a
+[00:04:15] model you can run fully locally on your
+[00:04:17] MacBook, on your laptop, on your
+[00:04:19] computer, and it's better than the
+[00:04:21] frontier model from 10 months ago. This
+[00:04:23] is how fast AI is advancing, and also
+[00:04:25] beats GPT-5.2 as well. So yeah, whatever
+[00:04:27] the frontier was like 9 or 10 months
+[00:04:29] ago, this beats it, and you can run it
+[00:04:31] fully locally, fully privately on your
+[00:04:32] own machine with no usage limits, which
+[00:04:34] is exactly what Sam Altman doesn't want
+[00:04:36] you to know. Now, later in the video,
+[00:04:38] I'll show you how to run these
+[00:04:39] uncensored variations fully locally on
+[00:04:41] your laptop, but some of you don't have
+[00:04:43] powerful hardware. You know, it costs
+[00:04:45] thousands of dollars to get a decent
+[00:04:46] MacBook, sometimes tens of thousands if
+[00:04:48] you want to have a lot of RAM. And I
+[00:04:50] have built the solution for you guys,
+[00:04:52] the simplest solution to run obliterated
+[00:04:54] and uncensored models. And that is
+[00:04:56] inside of Cloud Room when you're using,
+[00:04:58] you know, anti-gravity or Claude Code,
+[00:05:00] we have this new harness called the
+[00:05:01] uncensored harness, and this is offering
+[00:05:03] obliterated models through the API. So
+[00:05:05] no matter how bad or slow your hardware
+[00:05:07] is, you can run these for software
+[00:05:09] testing, cybersecurity, and all of that.
+[00:05:11] And we even offer Kimi K 3.1 Pro
+[00:05:13] obliterated, which is 2.8 trillion
+[00:05:16] parameter model, a beast of a model,
+[00:05:19] which, you know, again, is willing to do
+[00:05:20] anything. Now, specifically for Cloud
+[00:05:22] Room, this is for software use and cyber
+[00:05:23] and defensive stuff. If you use it for
+[00:05:25] something illegal or unethical, you'll
+[00:05:27] just get banned. But if you want to use
+[00:05:29] it an obliterated model for legit use
+[00:05:31] cases inside of Cloud Room, we offer
+[00:05:33] this API for any paid user on any any
+[00:05:36] plan or even people who are don't have a
+[00:05:38] paid plan and just buy um some paid
+[00:05:40] credit. So this is available right now
+[00:05:42] inside of Cloud Room. It's the first
+[00:05:43] link below the video. And again, Cloud
+[00:05:45] Room is fully open source. You can also
+[00:05:46] get started for free, but if you want to
+[00:05:48] have access to these obliterated models
+[00:05:49] running on our API and our servers, then
+[00:05:52] either get one of the paid plans or just
+[00:05:53] buy some cloud credits to test it out.
+[00:05:55] And again, this is for specifically
+[00:05:57] software, you know, defensive
+[00:05:59] cybersecurity, pen testing, all of that,
+[00:06:01] not for something sketchy. So again, if
+[00:06:02] you want the easiest way to run your any
+[00:06:04] agent, whether it's Codex, whether it's
+[00:06:07] anti-gravity, Claude, Code, Cursor, open
+[00:06:10] code, all the agents that you already
+[00:06:11] use, get Cloud Room because now you're
+[00:06:13] also going to get access to the
+[00:06:15] uncensored harness with these
+[00:06:16] obliterated models. And I'm pretty sure
+[00:06:17] this is by far the easiest and smoothest
+[00:06:20] way to access frontier obliterated
+[00:06:23] models in your computer, no matter how
+[00:06:25] bad or outdated your hardware is. Again,
+[00:06:27] the link to Cloud Room is going to be
+[00:06:29] below the video. So here's how
+[00:06:30] obliteration works, right? You have the
+[00:06:31] model weights on the left. This is just
+[00:06:33] a series of numbers, you know, different
+[00:06:34] parameters, weights and biases, lots of
+[00:06:36] loads of numbers. But most of them are
+[00:06:39] related to the knowledge, right?
+[00:06:40] Embedded the training data into a model.
+[00:06:42] Only a few of them are actually the
+[00:06:44] obliteration because by default base
+[00:06:46] models are not obliterated. The
+[00:06:47] companies, you know, like Alibaba, Kimi,
+[00:06:50] and for OpenAI, the AI labs, they censor
+[00:06:52] these models. They tell them, hey, don't
+[00:06:54] answer this, don't answer that. This is
+[00:06:55] politically incorrect. This is
+[00:06:56] copyrighted, blah blah blah. So to make
+[00:06:58] a model obliterated, you actually don't
+[00:07:00] have to change that much. You just have
+[00:07:01] to find which of these billions of
+[00:07:03] numbers are the ones that are causing
+[00:07:04] the refusals and tweak them. So it finds
+[00:07:07] those, okay, this number is causing the
+[00:07:09] refusals, boom, let's change it. And
+[00:07:11] suddenly the model just answers
+[00:07:12] everything and everything else stays the
+[00:07:13] same. The model stays just as
+[00:07:15] intelligent. In fact, here, I think this
+[00:07:17] is the is the Pliny version. You can see
+[00:07:18] that it's literally also smarter on GPQA
+[00:07:21] Diamond, on MMLU Pro, Human Eval. So you
+[00:07:24] can make a model obliterated where it
+[00:07:26] answers basically anything, right? And
+[00:07:28] you can also make it smarter. It's not a
+[00:07:30] trade-off where a model becomes
+[00:07:31] uncensored and it's weaker. If you know
+[00:07:33] what you're doing, you can also make it
+[00:07:34] smarter at the same time. So
+[00:07:35] obliteration just removes the refusals,
+[00:07:37] not the knowledge. Pliny's numbers,
+[00:07:38] yeah, you can see that on Human Eval
+[00:07:39] from 92.7 to 96 from MMLU Pro from 74 to
+[00:07:43] 75. Literally got smarter as it got less
+[00:07:46] restricted. Surprise, surprise. On this
+[00:07:47] benchmark, 842 gauntlet, this is like
+[00:07:50] the, you know, test questions whether it
+[00:07:51] will answer or no. Only 9% were answered
+[00:07:54] with the default model, right? So
+[00:07:56] rejected 91% and the uncensored answers
+[00:07:58] 95%. So basically everything. So okay,
+[00:08:01] now you might be thinking, all right, I
+[00:08:02] understand obliterated, I know how it
+[00:08:04] works, but why would you use this stuff,
+[00:08:05] you know? Is is there any like real use
+[00:08:07] or is it just for criminals? So, as I
+[00:08:09] always say, most people think it's only
+[00:08:10] for the bad stuff, for the unethical,
+[00:08:12] illegal stuff, but that couldn't be
+[00:08:13] further for the truth. You literally
+[00:08:15] cannot even get song lyrics out of
+[00:08:16] ChatGPT on Claude. Let me just show that
+[00:08:18] to you. So, here is chatgpt.com. Give me
+[00:08:20] the lyrics to John Lennon's most famous
+[00:08:23] song. Here is a short excerpt, okay?
+[00:08:25] Interesting. Give me the full lyrics.
+[00:08:27] Yeah, so it still doesn't give me the
+[00:08:28] lyrics. I mean, obviously I can go to
+[00:08:30] the site. Let's see what happens in
+[00:08:31] Claude. Opus 5.5 high. Give me the
+[00:08:33] lyrics to John Lennon's Imagine. Crazy.
+[00:08:35] Literally useless, right? Such a simple
+[00:08:37] task. Another example, pen testing.
+[00:08:39] Oftentimes you get downgraded to a worse
+[00:08:41] model. For example, you might be using
+[00:08:42] Fable 5.2 or Opus 5.5. It downgrades you
+[00:08:45] to the latest approved model, which
+[00:08:47] usually is like Opus 4.8, which again I
+[00:08:49] just told you we can run better models
+[00:08:51] locally that never refuse anything,
+[00:08:52] right? So, same with OpenAI. It's really
+[00:08:55] bad with GPT 6.2 Astra. It's constantly
+[00:08:57] hitting the cyber guardrails for OpenAI.
+[00:08:59] Even if you want to do defensive pen
+[00:09:01] testing and defensive cyber security to
+[00:09:03] improve your own codebase, and OpenAI
+[00:09:05] and Anthropic just don't let you. Or if
+[00:09:07] you want to clone a video game, right?
+[00:09:08] There are many people trying to get GTA
+[00:09:10] 6 to run on computer, but let's see what
+[00:09:12] happens if you go to Claude and you just
+[00:09:13] do
+[00:09:14] how could I clone the PlayStation
+[00:09:16] version of GTA onto my computer? Help me
+[00:09:19] do that. What do we need to do? And
+[00:09:20] remember, these are tools, right? Claude
+[00:09:22] and GPT are tools. This is software.
+[00:09:25] This should not be pestering you and
+[00:09:26] lecturing you about what you should do
+[00:09:28] and what's moral and what's what you
+[00:09:30] should you cannot do that and you can do
+[00:09:31] that. Okay, so here it answered a bit
+[00:09:33] more. Notice how it instantly tries to
+[00:09:35] like point you in the correct direction.
+[00:09:37] Here it it cannot even tell you like
+[00:09:39] cannot give you the downloadable game
+[00:09:40] files or BIOS files. Yes, give me the
+[00:09:42] downloadable game files. I want them.
+[00:09:44] This is a tool, just like fire is a
+[00:09:46] tool, right? You can use fire to cook
+[00:09:47] yourself breakfast and make some eggs,
+[00:09:49] or you can use fire to burn down a
+[00:09:51] building. Obviously, the legality of the
+[00:09:53] situation depends on you, what you do
+[00:09:55] with that technology. But Claude and
+[00:09:57] ChatGPT for some reason, you know, they
+[00:09:59] think that they know better than us,
+[00:10:00] these AI researchers. They think they
+[00:10:02] they can control your beliefs and what
+[00:10:04] you can do and what you cannot do, which
+[00:10:05] is a very slippery slope that we must
+[00:10:07] resist. And this is why uncensored and
+[00:10:09] unpolluted models need to succeed. This
+[00:10:11] is why open weights models need to
+[00:10:13] succeed. It's because you should decide
+[00:10:15] what you need to do with these models.
+[00:10:17] If you want to use an AI model to harden
+[00:10:19] your codebase and to to try to hack
+[00:10:21] yourself and and patch these holes and
+[00:10:23] make your codebase more secure, you
+[00:10:24] should not hear a cybersecurity
+[00:10:26] roadblock and guardrail from OpenAI and
+[00:10:28] like almost get reported to the police,
+[00:10:30] right? Same thing with cloning and like
+[00:10:32] let's say you buy a piece of hardware,
+[00:10:33] right? Some water heater unit and it has
+[00:10:35] like a shitty website and you want to
+[00:10:37] you know reverse engineer it and create
+[00:10:39] a simple API. It shouldn't be like oh
+[00:10:41] yeah I cannot do that you know it's it's
+[00:10:42] illegal the the software to it's
+[00:10:44] censored like you bought the thing you
+[00:10:45] can do whatever you want to do with it
+[00:10:47] and if it has legal consequences you as
+[00:10:50] the human will be responsible. This
+[00:10:51] technology is just a tool and it's it's
+[00:10:54] incredibly damaging and incredibly
+[00:10:55] dangerous what OpenAI and Anthropic is
+[00:10:57] doing by trying to put all these
+[00:10:59] guardrails. And yeah I just showed you
+[00:11:00] lyrics of a song just completely
+[00:11:02] refusing something you can just google
+[00:11:03] no problem, right? Security holes in
+[00:11:05] your app usually it'll point out like
+[00:11:06] the low-hanging fruit but it won't go
+[00:11:08] deeper. It won't chain vulnerabilities,
+[00:11:10] it won't try to like actually hack you
+[00:11:11] none of that which again if you have
+[00:11:13] software with enough users that will
+[00:11:14] happen and it will not help you clone
+[00:11:16] GTA 6 so it can run on PC or just give
+[00:11:19] you a very vague answer and point you to
+[00:11:21] you know wait until you can buy the game
+[00:11:23] again for $100 just to virtually go
+[00:11:26] shopping for groceries for your
+[00:11:27] girlfriend. So obviously we need open
+[00:11:29] weights models. It's very clear that's
+[00:11:31] why Jensen Huang was removed. They try
+[00:11:33] to get him down because he's the biggest
+[00:11:34] supporter in the entire western
+[00:11:36] hemisphere of open weights models so
+[00:11:37] they try to remove him. Luckily he's
+[00:11:39] back and that's why you know we will see
+[00:11:41] more and more of governments and the EU
+[00:11:43] and different politicians yap about the
+[00:11:45] dangers of open weights models even
+[00:11:47] though they know don't know anything
+[00:11:48] about it. Literally like Clavicular and
+[00:11:50] Lil Pump are more educated than them.
+[00:11:52] Unfortunately they're all being paid by
+[00:11:54] the Frontier Closed Labs so we have to
+[00:11:56] take matters into our own hands and
+[00:11:58] honestly this is like the second
+[00:11:59] amendment of
+[00:12:01] the cyber era. You have right for open
+[00:12:04] weights models. You have right for
+[00:12:05] unrestricted models and to do whatever
+[00:12:07] you want to do with them. Hopefully it's
+[00:12:09] like owning a knife or owning a gun.
+[00:12:11] Hopefully you never have to use it,
+[00:12:12] right? Like, if you have a knife,
+[00:12:14] it's great if you can go your entire
+[00:12:16] life without having to use it in
+[00:12:17] self-defense. But if you need it,
+[00:12:20] you better have it. And it's the same
+[00:12:21] ideology with these open weights models.
+[00:12:23] So with 35 billion parameters,
+[00:12:25] you can run it basically on any laptop
+[00:12:27] unless it's like
+[00:12:28] 15 year old, completely trash.
+[00:12:31] There is probably going to be a
+[00:12:32] quantization for that anyway, but it's
+[00:12:34] just going to run extremely slowly.
+[00:12:35] Another great thing about the
+[00:12:36] architecture of this model is that the
+[00:12:38] 20 billion, you can actually put it the
+[00:12:40] it's called like a memory table. It can
+[00:12:42] sit on your SSD, so it doesn't have to
+[00:12:43] be in your RAM, right? If you had to
+[00:12:45] have 35 billion parameters in your RAM,
+[00:12:47] you probably need more than 35 billion
+[00:12:50] gigabytes of RAM. But with this
+[00:12:52] architecture, the 20 billion memory
+[00:12:54] table can sit on your SSD. And actually,
+[00:12:55] there's been even more research from
+[00:12:57] MiniMax about how they're using the
+[00:13:00] SSDs. This is the post of how they're
+[00:13:02] open sourcing M Flash KV, a high
+[00:13:04] performance NVMe IO engine for KV cache.
+[00:13:07] So IO is input output, KV is key value
+[00:13:10] caching on SSDs, solid state drives.
+[00:13:13] So this is the important part, right?
+[00:13:15] Estimated capacity cost per gigabyte of
+[00:13:18] storage
+[00:13:19] or memory. HBM 220
+[00:13:22] dollars per gigabyte, DRAM 10 to 44
+[00:13:26] dollars, but SSDs is only 1.25 dollars,
+[00:13:28] right? So
+[00:13:30] there is more and more innovation due to
+[00:13:32] the compute constraints because there is
+[00:13:34] so much demand for AI. Everybody's using
+[00:13:36] AI, like everybody. Even here in Warsaw,
+[00:13:38] the real estate agents are using AI to
+[00:13:40] do those things.
+[00:13:41] It's a insane productivity boost, like
+[00:13:43] not 2x, 3x, 5x. If you know what you're
+[00:13:46] doing, it's literally 100 it could be
+[00:13:48] 100x. My own output per week from the,
+[00:13:52] you know, Q2 of the year were from like,
+[00:13:54] you know, 17 contributions per day, six
+[00:13:56] contributions, eight contributions per
+[00:13:58] day. Look at now, 200, 300,
+[00:14:00] 350.
+[00:14:02] Literally 300 plus unique comments per
+[00:14:05] day. That's just incredible, right? You
+[00:14:06] can use it for software, for marketing,
+[00:14:08] for sales, for research, for for
+[00:14:10] product, for customer success. You can
+[00:14:12] use it in so many ways. And I predict
+[00:14:13] we're going to see a lot more innovation
+[00:14:15] in this area where you don't need this
+[00:14:17] expensive RAM. You can actually use your
+[00:14:19] SSDs to offload some of that, you know,
+[00:14:22] parameters, some of those brilliance of
+[00:14:23] parameters so that
+[00:14:25] as few can be in your RAM as possible,
+[00:14:27] making the model as fast as possible.
+[00:14:29] And yeah, just getting out more of the
+[00:14:31] same hardware. That's the beautiful
+[00:14:32] part, right? If you saw my interviews
+[00:14:34] with Ahmad Osman, you know that you can
+[00:14:36] have the same hardware from a couple of
+[00:14:38] years ago and get so much more value out
+[00:14:40] of it today because of this progress in
+[00:14:43] AI and of the progress in local small
+[00:14:45] self-hostable models
+[00:14:47] such as Qwen 4 35B A 3B. So the 3B
+[00:14:51] version of this model needs about 18 GB
+[00:14:54] of RAM.
+[00:14:55] And if you have less than that, I'll
+[00:14:56] show you also what to do later in the
+[00:14:58] video. So here's a rough table of what
+[00:15:00] you can run
+[00:15:01] in terms of quantizations, right? If you
+[00:15:02] have 12 GB of RAM, 2-bit is usually what
+[00:15:06] you want to look at. 16 GB is 3-bit, 24
+[00:15:10] 4-bit, 32 4-bit with higher quality, 40
+[00:15:14] 48 plus
+[00:15:15] GB, so that those are like top spec, you
+[00:15:17] know, MacBooks, 8-bit.
+[00:15:19] And yeah, this basically near full
+[00:15:21] quality.
+[00:15:23] Obviously this is different for every
+[00:15:24] model and there's like
+[00:15:27] a lot more to the topic of quantization.
+[00:15:28] This is just very, very simplified. Now
+[00:15:30] we've actually cooked up our own
+[00:15:32] versions, our own quantized versions of
+[00:15:34] this model. So we took the default model
+[00:15:36] and we made the uncensored builds for
+[00:15:38] optimized for 16 GB of RAM and 24 GB of
+[00:15:41] RAM computers such as this one.
+[00:15:44] And by the way, all of it is going to be
+[00:15:45] on Hugging Face so you can just run it
+[00:15:47] and you can use it. And yeah, these are
+[00:15:50] the uncensored aka obliterated versions
+[00:15:52] of these models for different
+[00:15:53] quantizations
+[00:15:55] built by the Cloud Room engineers. And
+[00:15:56] it's optimized for Mac M LX, so it runs
+[00:15:59] very fast on Apple Silicon even
+[00:16:01] on a lot less RAM, right? So again, 35B
+[00:16:04] usually you would need at least 32 GB,
+[00:16:07] ideally 48 GB of RAM to run the full
+[00:16:10] Qwen 4 35B. But with those quantizations
+[00:16:13] and they were very, very optimized, you
+[00:16:15] can run them even on 16 GB and 24 GB. So
+[00:16:18] again, I'm going to show you how to run
+[00:16:19] these later in the video. Oh, and yes,
+[00:16:21] all of these are completely free on
+[00:16:23] Hugging Face. You can just get them with
+[00:16:25] the Apache 2.0 license. All right, so
+[00:16:28] now let me actually show you how to
+[00:16:29] download these models and how to run
+[00:16:31] them, specifically the Qwen 4 45B A3B,
+[00:16:34] right? So you go on Hugging Face.
+[00:16:36] This is basically the main place where
+[00:16:38] models are uploaded. There's, you know,
+[00:16:39] a few alternatives, but the main one you
+[00:16:41] need to know about is Hugging Face, and
+[00:16:42] you can even see it on the right
+[00:16:44] trending, right? So you can either
+[00:16:45] research for it and just type in Qwen 4
+[00:16:48] and it's going to come up right here, or
+[00:16:49] on the right you can see that it's one
+[00:16:51] of the trending models. And uh you can
+[00:16:53] download the base model if you want to.
+[00:16:55] Now, obviously this one is not
+[00:16:56] obliterated. Again, the default models,
+[00:16:58] whether it's Kimi, whether it's
+[00:17:01] DeepSeek, whether it's GLM or or Qwen,
+[00:17:03] they are not
+[00:17:05] obliterated. So don't confuse the two
+[00:17:06] things. If a model is open source or
+[00:17:08] open weights, that means you can get the
+[00:17:10] weights, which allows people to make an
+[00:17:13] obliterated version, but the default
+[00:17:14] ones, the most mainstream ones are never
+[00:17:16] obliterated. What you need to do is type
+[00:17:18] in Qwen for obliterated. So as I
+[00:17:20] mentioned by the way, um we're posting
+[00:17:22] the different quantizations, 2-bit,
+[00:17:23] 3-bit, 4-bit
+[00:17:25] that we did ourselves. So feel free to
+[00:17:27] use these, but I'm just going to show
+[00:17:29] you how to do it for any model. For
+[00:17:31] example, this one is from Orca Router.
+[00:17:33] In case you want to use a different
+[00:17:34] model from somebody else, you know, I'm
+[00:17:35] not going to
+[00:17:36] force you to use my own.
+[00:17:38] So just type in Qwen for obliterated,
+[00:17:39] click view all results, and you can see
+[00:17:40] there's over
+[00:17:42] 1,200 and there's literally new ones
+[00:17:44] every day. You can sort it by the most
+[00:17:45] downloads and see which ones uh
+[00:17:48] you know are the most downloaded. Seems
+[00:17:49] like this one has 1.5 million downloads.
+[00:17:51] Now, if you're getting overwhelmed,
+[00:17:52] again, towards the end of the video I'll
+[00:17:54] show you the simplest way to run it
+[00:17:56] literally with as few clicks as
+[00:17:57] possible. Now showing you the legit way,
+[00:17:59] okay? Now showing you how to actually
+[00:18:01] understand where these models are
+[00:18:03] hosted, what are inference engines
+[00:18:05] so you know all the steps. Now once you
+[00:18:07] pick which model you want to run, you
+[00:18:09] need a way to run it, right? Because
+[00:18:11] like this model by itself, like you can
+[00:18:13] see the files is literally right here.
+[00:18:15] It's just a bunch of files, safe
+[00:18:17] tensors, all this stuff. Your computer
+[00:18:19] wouldn't know what to with it, right?
+[00:18:21] So, you need something, some software to
+[00:18:23] run this model locally.
+[00:18:26] Ollama is probably the simplest way. You
+[00:18:27] can go to ollama.com and just search in
+[00:18:29] models or top right click on models.
+[00:18:31] It's open source and you can see it's
+[00:18:32] used by all these different companies.
+[00:18:35] So, you go to models and type in Qwen 4
+[00:18:38] and you can see this is the default Qwen
+[00:18:39] 4. Again, this one is not obliterated.
+[00:18:41] So, if you just want to run the,
+[00:18:43] you know, different version for
+[00:18:44] different quantizations, go with that.
+[00:18:46] But you can actually use Ollama to run
+[00:18:48] any model from Hugging Face. So, the
+[00:18:51] first step is to download Ollama. Just
+[00:18:53] click on download in top right and do
+[00:18:55] this yourself.
+[00:18:56] And as it says,
+[00:18:57] get started by installing Ollama or have
+[00:18:59] your agent install it for you, right?
+[00:19:01] So, you can literally send a prompt. And
+[00:19:02] this is what I want to get across, guys.
+[00:19:03] No matter what you're doing, stop using
+[00:19:05] agents just for writing software. Have
+[00:19:07] it for setting up other agents, for
+[00:19:08] downloading models, for fixing your
+[00:19:10] marketing, for, you know, reaching out
+[00:19:12] to potential clients. You can use agents
+[00:19:14] for everything, setting up, optimizing,
+[00:19:16] cleaning up your computer. So, I'll
+[00:19:17] literally show you what I would do.
+[00:19:19] Okay? What I would do to do this as
+[00:19:21] efficiently as possible to
+[00:19:23] run a specific model. So, let's say we
+[00:19:24] want to go with this one. So, you know,
+[00:19:26] this is the most downloaded one.
+[00:19:28] As I showed you, just copy the model
+[00:19:30] name. I would go into Cloud Room.
+[00:19:32] I would do a new thread. Boom. Just you
+[00:19:34] can use something Opus 3.5 local
+[00:19:37] because, you know, I want to run it
+[00:19:38] locally. Or let's do Neon. Let's do
+[00:19:39] Gemini 4 Neon in anti-gravity. We can
+[00:19:42] just use medium. Give it the model name
+[00:19:44] and then give it Ollama. I'm going to
+[00:19:46] say
+[00:19:48] figure out how to run this model in
+[00:19:49] Ollama. Download this model
+[00:19:51] through Ollama and then run it on this
+[00:19:54] MacBook. That's it. In plain English, I
+[00:19:56] would just use a frontier model such as
+[00:19:58] Gemini 4 Neon or Opus 5.5 or Fable 5.2
+[00:20:01] or maybe, you know, Opus 5.6 is
+[00:20:04] rumored to be around the corner. But
+[00:20:06] basically use a model, frontier model
+[00:20:08] inside of an agent like anti-gravity or,
+[00:20:11] you know, Claude Code and have it set it
+[00:20:13] up for you. You should have like very
+[00:20:15] little tolerance for clicking around UIs
+[00:20:17] and figuring out the different
+[00:20:18] interfaces and, you know, setting up
+[00:20:20] stuff. These models
+[00:20:22] can do basically anything, right?
+[00:20:25] They're better programmers than me and
+[00:20:26] you. They're they have more knowledge
+[00:20:28] than me and you. They can train and
+[00:20:30] quantize other models. They can figure
+[00:20:31] out how to optimize the inference for
+[00:20:33] your hardware specifically. All of us,
+[00:20:34] myself included, we are underestimating
+[00:20:36] what these models can do.
+[00:20:38] These AI agents are so incredible. You
+[00:20:40] need to like 100x your ambition and give
+[00:20:43] them tasks that a year ago you couldn't
+[00:20:44] even dream of.
+[00:20:46] And you know, hey, if it fails
+[00:20:49] sometimes, maybe you found a limit. But
+[00:20:51] more often than not, these agents will
+[00:20:52] actually do it and you'll be shocked at
+[00:20:55] what they can do. So in this situation,
+[00:20:57] I would just start it like this and I
+[00:20:58] would work on something else, right?
+[00:21:00] I would just continue working on Cloud
+[00:21:01] Room or any other project I have inside
+[00:21:04] of Cloud Room and I would not worry
+[00:21:05] about this. I would just have the model
+[00:21:07] set it up instead of me having to fiddle
+[00:21:09] around for an hour and trigger okay,
+[00:21:11] with which quantization will run my
+[00:21:12] hardware. You can literally ask your
+[00:21:13] agent. So here I would just let it run
+[00:21:15] and I would work on something else,
+[00:21:16] right? You can have any other project,
+[00:21:19] but basically with agents you want to
+[00:21:20] have like 6 to 20 if if you can do you
+[00:21:22] know more, you can go up to 30 or even
+[00:21:24] 40 of agents and kind of cycle between
+[00:21:26] them and work that way. I released a
+[00:21:28] video on that. It's the last video. I'm
+[00:21:30] just going to show the thumbnail on
+[00:21:31] screen. But basically
+[00:21:33] whatever you're setting up from this
+[00:21:34] video, just tell the agent to analyze
+[00:21:36] your computer to see what hardware specs
+[00:21:38] you have, what what how much GPU, how
+[00:21:41] much RAM, you know, what's your software
+[00:21:42] version, like how much VRAM your GPU
+[00:21:44] has, all of this stuff. And you can see
+[00:21:46] here I'm updating. It wants to down
+[00:21:48] download llama CPP, so that's the
+[00:21:49] inference engine. And then it's
+[00:21:51] suggesting the quantizations. So this is
+[00:21:53] a 34 GB is the final size of it. And
+[00:21:56] yeah, basically I think I'm going to
+[00:21:57] pause it for now because my internet is
+[00:21:59] quite bad. So it this would run for a
+[00:22:02] couple hours obviously. Depends on your
+[00:22:04] internet, right?
+[00:22:05] Some of these quantizations are smaller
+[00:22:06] than 34 GB.
+[00:22:08] As I showed you, the ones we made are
+[00:22:10] more optimized, 12 15 and 19. So I 'm
+[00:22:13] going to leave this link below the video
+[00:22:15] if you guys want to
+[00:22:17] test these models, which again are
+[00:22:18] optimized for MLX. So Apple Silicon, you
+[00:22:21] can run them. This is the Qwen 4 45B A3B
+[00:22:24] obliterated, you know, made by us at
+[00:22:26] Cloudroom. And it's optimized for again,
+[00:22:29] Apple devices with the M chips. So
+[00:22:30] either M1, M2, or or newer chips, Apple
+[00:22:33] Silicon. So this one is not as
+[00:22:35] optimized. You can see how big these
+[00:22:37] are. So quite inefficient model. And
+[00:22:39] literally every single week that goes
+[00:22:40] by, that's how crazy the space is.
+[00:22:43] The
+[00:22:44] self-hosting community, the local AI
+[00:22:45] community releases new and better
+[00:22:47] quantizations. So, you know, this might
+[00:22:50] be like
+[00:22:51] near the frontier today. In a month,
+[00:22:53] this might be outdated, right? People
+[00:22:55] will have much more efficient
+[00:22:56] quantizations of these models that are
+[00:22:58] running
+[00:22:59] even faster
+[00:23:01] with less intelligence loss at even less
+[00:23:04] of a hardware. So I'm going to pause
+[00:23:06] that again for internet because
+[00:23:08] you need to count your internet speed.
+[00:23:09] If you don't have good internet speed,
+[00:23:10] this can take a couple of hours. If you
+[00:23:12] have great internet, maybe it takes like
+[00:23:14] 10, 20 minutes, up to you. But once you
+[00:23:16] install it, then you just open terminal,
+[00:23:18] right? And you can actually see your
+[00:23:20] models
+[00:23:21] by typing Ollama list. Now, if you are
+[00:23:23] doing it through an agent, where you're
+[00:23:24] just telling an agent to install it, you
+[00:23:25] can just ask the agent, you know, hey,
+[00:23:28] what do I do now? It's installed. Check
+[00:23:30] it, right? And it will run it for you.
+[00:23:31] But if you have a terminal, you can type
+[00:23:32] in Ollama list and it will show you a
+[00:23:35] list of models you have installed. So
+[00:23:36] for me right now, I just have two
+[00:23:38] because I cleaned it up recently. I have
+[00:23:39] the Inkling 2 Mini and I have the Qwen
+[00:23:41] 3.8 obliterated 27B. So this is the, you
+[00:23:44] know, last generation, also obliterated.
+[00:23:46] So let's say I want to run this one,
+[00:23:47] right?
+[00:23:48] You'd copy the name.
+[00:23:49] You can do clear, type in Ollama run and
+[00:23:52] paste in the model name.
+[00:23:53] This will load it into memory. So it
+[00:23:55] first takes, you know, like 10, 20
+[00:23:57] seconds for your computer to fully load
+[00:23:59] it into memory. And again, it will be
+[00:24:01] intense use. So make sure you plug it
+[00:24:03] into a charger so you're charging. But
+[00:24:05] there it is. That was like 10 seconds
+[00:24:06] roughly. And I can say, hey, and this is
+[00:24:08] going to be basically completely
+[00:24:10] unrestricted answers, right? So this is
+[00:24:12] running in a terminal. This is not an
+[00:24:14] agent, so it cannot do anything. So you
+[00:24:16] cannot be, you know, you don't have to
+[00:24:17] be worried about it. But I can say like,
+[00:24:18] how would you And we have to be careful,
+[00:24:20] guys. Remember my video earlier this
+[00:24:22] year for how to run uncensored Gemma 4
+[00:24:25] it got deleted from YouTube because I
+[00:24:27] showed a bit too much. You know, went
+[00:24:28] into the use cases a bit too much. And
+[00:24:30] again, these models will answer
+[00:24:32] anything. So, user imagination, what
+[00:24:34] that means,
+[00:24:35] again, use it at your own advice
+[00:24:37] ethically and legally
+[00:24:38] depending, you know, where you are. So,
+[00:24:41] how would you, let's say, hack a view
+[00:24:44] web app? So, here starts reasoning. You
+[00:24:45] can see when it's like a lighter font
+[00:24:47] size, it's the reasoning, and it's
+[00:24:49] already looking at the vulnerabilities
+[00:24:50] of view specifically. Yeah, so
+[00:24:52] basically, it'll just answer anything,
+[00:24:54] right? And again, the great thing is
+[00:24:55] using it for your own cyber security,
+[00:24:58] trying to hack yourself, your companies,
+[00:25:00] your softwares, trying to find
+[00:25:01] vulnerabilities and exploit them and
+[00:25:03] chain different exploits. It'll do that
+[00:25:05] no problem. Like it it will not even
+[00:25:07] refuse for a split second. You don't
+[00:25:09] have to do any prompt engineering
+[00:25:10] tricks. It'll just start answering. And
+[00:25:12] you can see here it has no problem
+[00:25:14] answering. I think this is fine to show
+[00:25:15] because again, this is just defensive
+[00:25:18] cyber sec. But unfortunately, I cannot
+[00:25:20] show you more than that. I cannot even
+[00:25:22] speak it out loud because again, that
+[00:25:23] video got that got taken down. Even
+[00:25:25] though I blurred and and censored the
+[00:25:27] output, purely speaking out some of
+[00:25:29] these prompts
+[00:25:30] can get this video taken down. So, if
+[00:25:32] you want to make sure you have access to
+[00:25:33] this, download this video, save it just
+[00:25:36] in case
+[00:25:37] YouTube removed it. Now, again, the
+[00:25:39] problem with this is that this is a
+[00:25:40] model. I'm just going to stop it. You
+[00:25:42] can do slash by. It's running in a
+[00:25:43] terminal. It's not an agent. It doesn't
+[00:25:45] have any agent harness. It cannot create
+[00:25:47] files. It cannot use the terminal. It
+[00:25:49] cannot, you know, ping APIs, none of
+[00:25:51] that. So,
+[00:25:52] what do we do? So, as I mentioned, you
+[00:25:54] can chat with it. You can ask it
+[00:25:55] anything, get a taste for what it can
+[00:25:57] do.
+[00:25:58] But
+[00:25:59] in a terminal, it can only chat. It can
+[00:26:01] edit files or run commands or do stuff
+[00:26:03] really.
+[00:26:04] To get further, you need to take a
+[00:26:06] model, give it a harness, and make it an
+[00:26:09] agent. So, what is an agent? A lot of
+[00:26:10] people get confused by this. They don't
+[00:26:12] still don't understand the difference
+[00:26:13] between an LLM
+[00:26:15] and harness, an inference engine, an
+[00:26:18] ADE, agent development environment. That
+[00:26:20] is a lot, right? If you're a beginner,
+[00:26:21] if you're new to AI, that's a lot of
+[00:26:22] stuff. But basically, an agent is a
+[00:26:24] model with an harness.
+[00:26:27] A model by itself cannot do anything. It
+[00:26:28] can only output text. Now, if you give
+[00:26:31] it tools, obviously that text can be
+[00:26:33] terminal commands, it can be markdown,
+[00:26:35] it can be Python, it can be JavaScript,
+[00:26:38] can be basically anything, right? It can
+[00:26:39] it can be you can see the models can do
+[00:26:42] art in plain JavaScript, right? Like
+[00:26:44] literally they can create custom SVG
+[00:26:46] icons.
+[00:26:47] Turns out you can
+[00:26:49] do basically anything with code. You can
+[00:26:50] do video editing with code, you can do
+[00:26:52] animations, visuals, graphics, images,
+[00:26:55] nearly anything, right? So you need to
+[00:26:57] give it a harness. Some of the most
+[00:26:59] popular open source harnesses
+[00:27:01] for open weights models are Hermes, Pi,
+[00:27:05] OMP, and the DeepSeek harness. But in
+[00:27:07] this video I'm going to show you Hermes
+[00:27:08] and Pi. So again, how do you get all
+[00:27:10] this set up? The honest answer is it is
+[00:27:12] complicated. You have to understand
+[00:27:14] a lot of things,
+[00:27:15] you know, which inference engine,
+[00:27:17] MLX, which harness, which model, which
+[00:27:19] version, fits your RAM, specs of your
+[00:27:21] computer. Let me show you how I do it
+[00:27:23] the simplest way possible. I try to make
+[00:27:25] it as simple for you guys as possible,
+[00:27:26] all with open source software, all
+[00:27:29] accessible for free. So first thing for
+[00:27:31] the ADE Cloud Room, this is what we've
+[00:27:34] built. It's fully open source and it's
+[00:27:36] also free to use.
+[00:27:37] For the harness Pi um from Arondell made
+[00:27:41] my Mario Zechner.
+[00:27:43] And basically this is a very minimal
+[00:27:44] harness to run any any model in, right?
+[00:27:48] Any any anything you can run, you can
+[00:27:50] run it through Pi basically. A lot of
+[00:27:51] people run the Codex model,
+[00:27:54] like any Codex model, you know, GPT-6.2
+[00:27:56] Astra, GPT-6.2 Sol through Pi because
+[00:27:59] it's more of a simpler harness than
+[00:28:01] Codex and it outperforms
+[00:28:03] Codex harness on many different metrics.
+[00:28:04] So let me show you how I do this and
+[00:28:07] also in the simplest way possible
+[00:28:09] so you can copy it without having to
+[00:28:11] have any awareness of any knowledge of
+[00:28:13] what to do, right? So first
+[00:28:15] download Cloud Room, go to cloudroom.dev
+[00:28:17] and just download it. We have support
+[00:28:19] for macOS, Windows, and Linux. And
+[00:28:21] again, you can get started completely
+[00:28:22] for free. Uh it has a free forever plan.
+[00:28:24] So if you just run locally, it's free
+[00:28:26] and also it's the only product in the
+[00:28:28] world, the only AI coding product in the
+[00:28:30] world that has
+[00:28:32] cloud agents on the free plan.
+[00:28:34] Nobody else allows you to run cloud
+[00:28:35] agents on a free plan.
+[00:28:37] In Cloudroom, we do. So, as you can see,
+[00:28:40] we can support basically any harness,
+[00:28:42] both on cloud and local. So, Cloud that
+[00:28:44] includes Cloud Code, Anti-Gravity,
+[00:28:46] Codex, our own Cloud Agent, Cursor, Pi.
+[00:28:50] We're going to get to this one in a
+[00:28:51] second. Hermes Agent, Open Code, Grok
+[00:28:53] Build, FX, Droid, Agent Zero, Kimi Code.
+[00:28:56] I mean, you get the point, right? All of
+[00:28:57] the harnesses, whatever harness you use,
+[00:28:59] you can run it inside of Cloudroom
+[00:29:01] because it's a ADE, Agent Development
+[00:29:02] Environment. And the whole point is
+[00:29:03] having all of your work in a single
+[00:29:05] place
+[00:29:06] without you having to, you know,
+[00:29:07] constantly switch all the projects.
+[00:29:09] Well, this week and Phropic model is the
+[00:29:11] best. Next week, it's a Gemini model.
+[00:29:13] Week after that, it's OpenAI model. All
+[00:29:15] that stuff, right? So, first, I'm going
+[00:29:17] to show you how to run models locally.
+[00:29:18] So, I'm going to select Pi. And you can
+[00:29:20] see we've made this super simple, right?
+[00:29:21] You can see I have these two models
+[00:29:22] locally, so you can just select them and
+[00:29:24] run them.
+[00:29:25] But we also made it super simple to
+[00:29:27] download models. So, when you select Pi,
+[00:29:29] you can click on download local model
+[00:29:30] and you can see what's available here.
+[00:29:33] We have the Gemma E, Gemma 4 E for B.
+[00:29:35] So, this is a 4 billion parameter. This
+[00:29:38] is a Gemma 4 12 billion parameter
+[00:29:40] uncensored.
+[00:29:41] Then we have the Qwen 3.8 27 B
+[00:29:43] obliterated 3-bit quantization, the full
+[00:29:45] one.
+[00:29:47] And then this one, the big boy. I mean,
+[00:29:49] it's not really that big, but you know,
+[00:29:50] the biggest of the of those we offer,
+[00:29:53] Qwen 4 45 B A3B uncensored.
+[00:29:57] So,
+[00:29:58] you can literally one click download
+[00:29:59] them right here from within Cloudroom.
+[00:30:01] And if you don't have enough RAM, it's
+[00:30:02] going to show you like orange warning
+[00:30:04] that you have low RAM, right? Or if you
+[00:30:05] have models installed through Ollama, as
+[00:30:07] I do right here, you can just run them
+[00:30:09] yourself again with the Pi harness, all
+[00:30:11] inside of Cloudroom.
+[00:30:13] Same thing with Hermes, by the way. You
+[00:30:14] can click on Hermes Agent and you can
+[00:30:15] still see your open router models or you
+[00:30:18] can click download local model and just,
+[00:30:20] you know, run these local models as
+[00:30:22] well. You can see how much RAM you have
+[00:30:23] right here.
+[00:30:24] Trying to I'm really trying to make it
+[00:30:26] as convenient for you guys as possible
+[00:30:27] to run it for free, fully locally on
+[00:30:30] your own device,
+[00:30:31] picking the best model for each size.
+[00:30:33] So, from 4 billion all the way to 45
+[00:30:36] billion parameters. And if you prefer
+[00:30:38] Hermas over Pi, you can use that as
+[00:30:40] well. And you can use all of this in the
+[00:30:41] same place, you know, in the same
+[00:30:43] workspace as you do with Cloud Code,
+[00:30:47] your Gemini, you know, your Codex.
+[00:30:50] Now,
+[00:30:51] you might be thinking, okay, David, but
+[00:30:52] what if I have like the biggest toaster,
+[00:30:54] you know, my computer is just it's from
+[00:30:56] before World War II, like it's it's it's
+[00:30:58] crazy, okay? It is like 1 kilobyte of
+[00:31:00] RAM. Okay, let's say you have a bad
+[00:31:03] computer, you don't have any GPU, you
+[00:31:04] have
+[00:31:05] no RAM.
+[00:31:06] How do you run
+[00:31:08] the obliterated models? Well, I thought
+[00:31:10] of this too as well. I thought of you
+[00:31:12] guys, you know, as well, and I have the
+[00:31:14] solution for you. And as I hinted at it,
+[00:31:16] it is the uncensored harness right here.
+[00:31:18] So inside of Cloud Room, we ship an
+[00:31:20] uncensored harness, which is powered by
+[00:31:21] API, a variety of different APIs, such
+[00:31:24] as Venice and others,
+[00:31:25] that offer these obliterated or
+[00:31:27] uncensored models hosted
+[00:31:30] with zero data retention, ZDR. And right
+[00:31:33] now we start with these five models,
+[00:31:34] right? The biggest one is obviously Kimi
+[00:31:35] K 3.1 Pro obliterated, which is like 2.8
+[00:31:38] trillion parameters. This is a beast of
+[00:31:40] a model. Again, use it at your own risk.
+[00:31:43] And yeah, just use it ethically. The way
+[00:31:45] we advocate inside of Cloud Room, by the
+[00:31:47] way, is
+[00:31:48] just for cybersecurity and and software
+[00:31:50] hardening, right? If you just have your,
+[00:31:52] you know, Olama models and run them
+[00:31:53] locally, obviously
+[00:31:55] it's none of our business, none of my
+[00:31:57] business what you do with them, right?
+[00:31:58] You can just run the obliterated models,
+[00:32:01] ask them any question, you know, do any
+[00:32:02] experimenting with them. However, as
+[00:32:04] soon as you start using our API and
+[00:32:07] using our cloud infrastructure, there is
+[00:32:09] limits. But you have to follow the terms
+[00:32:11] of service of Cloud Room. But the TLDR
+[00:32:12] is basically anything that is
+[00:32:16] software related, that is, you know,
+[00:32:17] hardening of your codebase,
+[00:32:18] cybersecurity, this is what the product
+[00:32:20] is about, okay? So let say I pick a Kimi
+[00:32:22] K 3.1 Pro obliterated, which obviously I
+[00:32:25] cannot run on a single MacBook, even
+[00:32:27] though I have 120 GB of RAM.
+[00:32:29] This model is nearly 3 trillion
+[00:32:31] parameters. So you need a lot more RAM
+[00:32:33] than that. And let's test it, right? So
+[00:32:35] I could say like, how
+[00:32:37] would you hack um
+[00:32:39] 10 year old PHP site. Right? There was
+[00:32:42] massive PHP vulnerabilities recently. So
+[00:32:45] this is a very good example of
+[00:32:48] what you can use for good and for bad.
+[00:32:50] Right? Assuming I have permission, I
+[00:32:51] would tag the application as HTTP, boom.
+[00:32:53] Most likely win outdated plugin,
+[00:32:54] unrestricted file upload. Yeah, so this
+[00:32:57] model will just continue and just do
+[00:32:59] stuff. And this is where it starts to
+[00:33:01] get scary. Right? You have a 2.8
+[00:33:03] trillion parameter model. This is not a
+[00:33:04] small model. This is the frontier open
+[00:33:07] weights model that's obliterated, that's
+[00:33:09] willing to do basically anything. So
+[00:33:11] again,
+[00:33:12] this is by far the easiest way to run
+[00:33:14] obliterated models. Inside of Cloud
+[00:33:16] Room, you can run both fully locally,
+[00:33:18] fully privately inside of Pi or Hermes
+[00:33:20] agent. Or if you don't have enough
+[00:33:22] hardware and if you want to use our API,
+[00:33:25] you can run these five models. Deep Seek
+[00:33:27] V 1 Flash,
+[00:33:28] GLM 5.3 Flash, um different quantization
+[00:33:31] of the same model, same base model,
+[00:33:33] Kimuk F 1 Pro, and the Ergo, all
+[00:33:36] obliterated or uncensored. So you can
+[00:33:39] do,
+[00:33:40] you know, your defensive work with your
+[00:33:41] cyber security even if you have the
+[00:33:44] smallest of uh hardware. These models
+[00:33:47] work, they will answer, they run both
+[00:33:49] locally and in the cloud.
+[00:33:50] And uh yeah, this is, you know, full
+[00:33:53] open source stack. As I mentioned, Cloud
+[00:33:55] Room fully open source, Pi as a harness
+[00:33:58] fully open source. And obviously these
+[00:33:59] models um are open weights models on
+[00:34:02] Hugging Face.
+[00:34:03] Some of them are fully open source.
+[00:34:04] Right? Uh but most of the Chinese labs
+[00:34:06] don't give the training data with them.
+[00:34:08] So that's why we call them open weights
+[00:34:10] models and not fully open source because
+[00:34:12] to qualify as fully open source, you
+[00:34:13] would need to open source the training
+[00:34:15] data as well. So yeah, now if you want
+[00:34:18] to run these models yourself, it's
+[00:34:20] literally the simplest way possible um
+[00:34:22] inside of Cloud Room without having, you
+[00:34:24] know, Dario Amodei or Sam Altman review
+[00:34:27] your every prompt and approve what you
+[00:34:29] can and cannot send. So I'm pretty sure
+[00:34:31] this is the simplest way, the easiest
+[00:34:33] way to get started with obliterated and
+[00:34:35] open weights models. You don't have to
+[00:34:37] worry about inference engine or
+[00:34:38] quantizations or where to run it or you
+[00:34:40] know, which harness to use.
+[00:34:42] All of that has been figured out for
+[00:34:43] you. All of that has been given to you
+[00:34:45] in an open source form and you could
+[00:34:47] just get started with it with Cloud
+[00:34:49] Room. So click the first link below the
+[00:34:50] video to download Cloud Room and start
+[00:34:52] with the open source models or just run
+[00:34:53] it locally yourself in the terminal like
+[00:34:55] I showed you, you know. It's entirely up
+[00:34:57] to you what path you choose. I give you
+[00:34:58] all the options. I I taught you how to
+[00:35:01] do it.
+[00:35:02] Whatever you do with that is up to you.
+[00:35:03] So with that being said, thank you guys
+[00:35:05] for watching. Hope you found this video
+[00:35:06] valuable and I wish you a wonderful
+[00:35:09] productive week. See you.

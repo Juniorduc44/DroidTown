@@ -8,13 +8,12 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR.parent / "shared"))
 
-from langchain_ollama import ChatOllama
 from langchain.agents import create_agent
 from langchain_core.tools import tool
 from rich.console import Console
 from rich.panel import Panel
 from rich.markdown import Markdown
-from model_select import select_model
+from backend import select_and_build
 
 console = Console()
 
@@ -833,9 +832,8 @@ TOOLS = [
 ]
 
 
-def build_agent(model_name: str):
-    """Create the agent with the selected model."""
-    llm = ChatOllama(model=model_name, temperature=0.0)
+def build_agent(llm):
+    """Create the agent with the selected LLM (any backend)."""
     return create_agent(
         model=llm,
         tools=TOOLS,
@@ -865,8 +863,11 @@ def run_task(agent, task: str):
 
 
 if __name__ == "__main__":
-    model_name = select_model()
-    agent = build_agent(model_name)
+    llm = select_and_build(droid="gpu", non_interactive=not sys.stdin.isatty())
+    if llm is None:
+        console.print("[cyan]Claude Code runtime — run the GPU droid via .factory/droids/gpu.md instead.[/cyan]")
+        sys.exit(0)
+    agent = build_agent(llm)
 
     if len(sys.argv) > 1:
         run_task(agent, " ".join(sys.argv[1:]))

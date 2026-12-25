@@ -5,14 +5,13 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR.parent / "shared"))
 
-from langchain_ollama import ChatOllama
 from langchain.agents import create_agent
 from langchain_core.tools import tool
 
+from backend import select_and_build
 from reporter import generate_professional_report
-from model_select import select_model
-from runtime import get_llm, RUNTIME, Runtime, print_runtime_banner
-from token_counter import SessionCounter, OllamaTokenCallback, print_token_summary
+from runtime import print_runtime_banner
+from token_counter import SessionCounter, TokenCallback, print_token_summary
 
 SYSTEM_PROMPT = """You are a strict security auditor. Your sole job is to scan every file provided or discovered for security vulnerabilities. Be extremely thorough.
 
@@ -37,26 +36,30 @@ def review_code(file_path: str) -> str:
         return f"Error reading file {file_path}: {str(e)}"
 
 
-def build_agent(model_name: str = None):
-    """Create the agent. Uses unified runtime — Ollama or Claude API."""
-    if model_name:
-        llm = ChatOllama(model=model_name, temperature=0.0)
-    else:
-        llm = get_llm(droid="reviewer")
-        if llm is None:
-            return None  # Claude Code runtime — no agent process needed
-    return create_agent(model=llm, tools=[review_code], system_prompt=SYSTEM_PROMPT)
+def build_agent(llm):
+    """Create the agent with the selected LLM (any backend)."""
+    return create_agent(
+        model=llm,
+        tools=[review_code],
+        system_prompt=SYSTEM_PROMPT
+    )
 
 # Module-level agent for imports from scan.py — initialized lazily
 agent = None
 
 def get_agent():
-    """Get or create the agent. Used by scan.py imports."""
+    """Get or create the agent. Used by scan.py imports.
+
+    Picks a backend dynamically via backend.select_and_build (Claude Code,
+    Anthropic-compatible, Gemini, Ollama, OpenAI-compatible, local files)
+    instead of hardcoding Ollama.
+    """
     global agent
     if agent is None:
-        model_name = select_model()
-        os.environ["DROIDTOWN_MODEL"] = model_name
-        agent = build_agent(model_name)
+        llm = select_and_build(droid="reviewer", non_interactive=not sys.stdin.isatty())
+        if llm is None:
+            return None  # Claude Code runtime — no agent process needed
+        agent = build_agent(llm)
     return agent
 
 
@@ -64,7 +67,7 @@ def get_agent():
 if __name__ == "__main__":
     print_runtime_banner()
     counter  = SessionCounter()
-    callback = OllamaTokenCallback(counter)
+    callback = TokenCallback(counter)
     if len(sys.argv) < 2:
         print("Usage: python agent.py <file_path>")
         print("Example: python agent.py test-secret.py")
@@ -85,6 +88,9 @@ if __name__ == "__main__":
     print(f"🔍 Scanning file: {path.name}\n")
 
     active_agent = get_agent()
+    if active_agent is None:
+        print("[cyan]Claude Code runtime — run the reviewer droid via .factory/droids/reviewer.md instead.[/cyan]")
+        sys.exit(0)
     # Attach token callback to the underlying LLM
     if hasattr(active_agent, "agent") and hasattr(active_agent.agent, "llm"):
         active_agent.agent.llm.callbacks = [callback]

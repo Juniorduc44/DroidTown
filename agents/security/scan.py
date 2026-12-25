@@ -28,6 +28,9 @@ if __name__ == "__main__":
     print("🚀 Starting full security scan with professional report...\n")
 
     active_agent = get_agent()
+    if active_agent is None:
+        print("[cyan]Claude Code runtime — run the reviewer droid via .factory/droids/reviewer.md instead.[/cyan]")
+        sys.exit(0)
 
     files_to_scan = get_python_files(target)
     if not files_to_scan:

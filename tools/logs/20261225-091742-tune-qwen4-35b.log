@@ -1,0 +1,194 @@
+2026-12-25T09:17:42.387 [INFO] LOGGER: session started: tune-qwen4-35b -> /home/coder/DroidTown/tools/logs/20261225-091742-tune-qwen4-35b.log
+2026-12-25T09:17:42.387 [INFO] START: label=qwen4-35b base_url=http://127.0.0.1:11435/v1/chat/completions model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf
+2026-12-25T09:17:42.387 [INFO] Explain what a MoE (... @temp=0.3: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf temp=0.3 top_p=0.9 top_k=40 num_predict=512 prompt_len=66
+2026-12-25T09:18:11.933 [INFO] RUN: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf quant=Q4_K_M
+2026-12-25T09:18:11.934 [INFO] RUN: params={'temperature': 0.3, 'top_p': 0.9, 'top_k': 40, 'num_predict': 512}
+2026-12-25T09:18:11.934 [INFO] RUN: tokens_in=40 tokens_out=219
+2026-12-25T09:18:11.934 [INFO] RUN: duration_s=29.546
+2026-12-25T09:18:11.934 [INFO] RUN: prompt>>> Explain what a MoE (mixture of experts) model is in two sentences.
+2026-12-25T09:18:11.934 [INFO] RUN: <<<response A mixture-of-experts model is a neural network — usually a transformer — in which some layer (typically the feed-forward block) is replaced by many parallel "expert" subnetworks plus a small router that selects only a handful of them (often one or two) to process each token. This lets the model carry far more total parameters than a dense model of the same speed, since only the selected experts are actually computed for any given input, giving greater capacity for roughly the same inference cost.
+2026-12-25T09:18:11.934 [INFO] RUN: <<<end /home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf
+2026-12-25T09:18:11.934 [INFO] Explain what a MoE (... @temp=0.7: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf temp=0.7 top_p=0.9 top_k=40 num_predict=512 prompt_len=66
+2026-12-25T09:18:48.925 [INFO] RUN: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf quant=Q4_K_M
+2026-12-25T09:18:48.925 [INFO] RUN: params={'temperature': 0.7, 'top_p': 0.9, 'top_k': 40, 'num_predict': 512}
+2026-12-25T09:18:48.926 [INFO] RUN: tokens_in=40 tokens_out=312
+2026-12-25T09:18:48.926 [INFO] RUN: duration_s=36.991
+2026-12-25T09:18:48.926 [INFO] RUN: prompt>>> Explain what a MoE (mixture of experts) model is in two sentences.
+2026-12-25T09:18:48.926 [INFO] RUN: <<<response A mixture-of-experts model replaces one of a transformer layer's blocks (usually the feed-forward network) with many parallel "expert" sub-networks, plus a small gating network that routes each token to only a few of them (often just one or two). This decouples model size from compute cost — you get the capacity of a huge model while each token only runs through a fraction of its parameters, in exchange for needing proportionally more memory to hold all the experts and some extra machinery to keep the load balanced across them.
+2026-12-25T09:18:48.926 [INFO] RUN: <<<end /home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf
+2026-12-25T09:18:48.926 [INFO] Explain what a MoE (... @temp=1.0: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf temp=1.0 top_p=0.9 top_k=40 num_predict=512 prompt_len=66
+2026-12-25T09:19:17.286 [INFO] RUN: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf quant=Q4_K_M
+2026-12-25T09:19:17.286 [INFO] RUN: params={'temperature': 1.0, 'top_p': 0.9, 'top_k': 40, 'num_predict': 512}
+2026-12-25T09:19:17.286 [INFO] RUN: tokens_in=40 tokens_out=266
+2026-12-25T09:19:17.286 [INFO] RUN: duration_s=28.360
+2026-12-25T09:19:17.286 [INFO] RUN: prompt>>> Explain what a MoE (mixture of experts) model is in two sentences.
+2026-12-25T09:19:17.287 [INFO] RUN: <<<response A mixture-of-experts model replaces some layers — usually the feed-forward blocks of a transformer — with many parallel "expert" subnetworks plus a small router that picks just a handful of them (e.g., top 2) to process each token, rather than running all of them. The result is a model with a very large total parameter count but only a fraction of it "active" per forward pass, so you get more capacity for a given amount of compute, at the cost of extra memory and the engineering hassle of keeping the router from collapsing onto a few popular experts.
+2026-12-25T09:19:17.287 [INFO] RUN: <<<end /home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf
+2026-12-25T09:19:17.287 [INFO] Write a short Python... @temp=0.3: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf temp=0.3 top_p=0.9 top_k=40 num_predict=512 prompt_len=62
+2026-12-25T09:19:50.814 [INFO] RUN: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf quant=Q4_K_M
+2026-12-25T09:19:50.814 [INFO] RUN: params={'temperature': 0.3, 'top_p': 0.9, 'top_k': 40, 'num_predict': 512}
+2026-12-25T09:19:50.815 [INFO] RUN: tokens_in=34 tokens_out=327
+2026-12-25T09:19:50.815 [INFO] RUN: duration_s=33.528
+2026-12-25T09:19:50.815 [INFO] RUN: prompt>>> Write a short Python function that lists files in a directory.
+2026-12-25T09:19:50.815 [INFO] RUN: <<<response ```python
+from pathlib import Path
+
+
+def list_files(directory=".", only_files=True):
+    """Return a sorted list of entries in `directory`."""
+    path = Path(directory)
+    entries = path.iterdir()
+    if only_files:
+        entries = (p for p in entries if p.is_file())
+    return sorted(entries)
+```
+
+Usage:
+
+```python
+for p in list_files("/tmp"):
+    print(p.name)
+```
+
+**Notes / variations**
+
+- `Path.iterdir()` yields `Path` objects, so you get metadata for free (`p.stat().st_size`, `p.suffix`, etc.).
+- Prefer `p.name` over `p` if you just want the filenames as strings.
+- A more minimal version with `os`:
+
+```python
+import os
+
+def list_files(directory="."):
+    return sorted(os.listdir(directory))
+```
+
+- To include subdirectories recursively, swap `iterdir()` for `path.rglob("*")`.
+- `sorted()` on `Path` objects sorts case-sensitively; use `sorted(entries, key=lambda p: p.name.lower())` for case-insensitive ordering.
+2026-12-25T09:19:50.815 [INFO] RUN: <<<end /home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf
+2026-12-25T09:19:50.815 [INFO] Write a short Python... @temp=0.7: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf temp=0.7 top_p=0.9 top_k=40 num_predict=512 prompt_len=62
+2026-12-25T09:20:30.969 [INFO] RUN: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf quant=Q4_K_M
+2026-12-25T09:20:30.969 [INFO] RUN: params={'temperature': 0.7, 'top_p': 0.9, 'top_k': 40, 'num_predict': 512}
+2026-12-25T09:20:30.969 [INFO] RUN: tokens_in=34 tokens_out=428
+2026-12-25T09:20:30.969 [INFO] RUN: duration_s=40.154
+2026-12-25T09:20:30.969 [INFO] RUN: prompt>>> Write a short Python function that lists files in a directory.
+2026-12-25T09:20:30.969 [INFO] RUN: <<<response ```python
+from pathlib import Path
+
+
+def list_files(directory=".", pattern="*"):
+    """Return sorted names of files in `directory` matching `pattern`."""
+    return sorted(p.name for p in Path(directory).glob(pattern) if p.is_file())
+```
+
+**Usage:**
+
+```python
+>>> list_files("/tmp")
+['notes.txt', 'data.csv', 'archive.zip']
+
+>>> list_files("/project", "*.py")
+['main.py', 'utils.py']
+```
+
+A few easy variations:
+
+- **Include subdirectories** — swap `glob` for `rglob`.
+- **Full paths instead of names** — return `sorted(Path(directory).glob(pattern))`.
+- **Directories too** — drop the `if p.is_file()` filter, or replace it with `if not p.name.startswith(".")` to hide hidden files.
+- **Sizes alongside names** — return `[(p.name, p.stat().st_size) for p in ...]`.
+
+The plain-`os` equivalent, if you'd rather avoid `pathlib`:
+
+```python
+import os
+
+def list_files(directory="."):
+    return sorted(f for f in os.listdir(directory)
+                  if os.path.isfile(os.path.join(directory, f)))
+```
+2026-12-25T09:20:30.969 [INFO] RUN: <<<end /home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf
+2026-12-25T09:20:30.969 [INFO] Write a short Python... @temp=1.0: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf temp=1.0 top_p=0.9 top_k=40 num_predict=512 prompt_len=62
+2026-12-25T09:21:06.984 [INFO] RUN: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf quant=Q4_K_M
+2026-12-25T09:21:06.984 [INFO] RUN: params={'temperature': 1.0, 'top_p': 0.9, 'top_k': 40, 'num_predict': 512}
+2026-12-25T09:21:06.984 [INFO] RUN: tokens_in=34 tokens_out=399
+2026-12-25T09:21:06.984 [INFO] RUN: duration_s=36.015
+2026-12-25T09:21:06.984 [INFO] RUN: prompt>>> Write a short Python function that lists files in a directory.
+2026-12-25T09:21:06.984 [INFO] RUN: <<<response ## Simple version
+
+```python
+from pathlib import Path
+
+def list_files(directory):
+    """Return the names of entries in `directory`, sorted."""
+    return sorted(p.name for p in Path(directory).iterdir())
+```
+
+```python
+for name in list_files("/tmp"):
+    print(name)
+```
+
+## Files only (skip subdirectories)
+
+```python
+from pathlib import Path
+
+def list_files(directory):
+    """Return names of regular files in `directory`, sorted."""
+    return sorted(
+        p.name for p in Path(directory).iterdir() if p.is_file()
+    )
+```
+
+## Recursive with glob patterns
+
+```python
+from pathlib import Path
+
+def list_files(directory, pattern="*"):
+    """Return paths matching `pattern` anywhere under `directory`."""
+    return sorted(Path(directory).glob(f"**/{pattern}"))
+```
+
+```python
+for p in list_files("src", "*.py"):
+    print(p)
+```
+
+**Notes:**
+- `iterdir()` raises `FileNotFoundError` if the path doesn't exist and `PermissionError` if it's unreadable — wrap in `try/except` if that matters.
+- `glob()` is more forgiving: unmatched or missing paths just yield nothing instead of raising.
+- Prefer `Path` objects over `os.listdir()` when you'll be doing anything with the results (joining paths, checking type, etc.); `os.listdir()` is fine for a quick listing.
+- `sorted()` isn't strictly necessary — directory order is arbitrary — but it makes output predictable.
+2026-12-25T09:21:06.984 [INFO] RUN: <<<end /home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf
+2026-12-25T09:21:06.984 [INFO] What is the capital ... @temp=0.3: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf temp=0.3 top_p=0.9 top_k=40 num_predict=512 prompt_len=30
+2026-12-25T09:21:09.149 [INFO] RUN: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf quant=Q4_K_M
+2026-12-25T09:21:09.149 [INFO] RUN: params={'temperature': 0.3, 'top_p': 0.9, 'top_k': 40, 'num_predict': 512}
+2026-12-25T09:21:09.149 [INFO] RUN: tokens_in=29 tokens_out=10
+2026-12-25T09:21:09.149 [INFO] RUN: duration_s=2.165
+2026-12-25T09:21:09.149 [INFO] RUN: prompt>>> What is the capital of France?
+2026-12-25T09:21:09.149 [INFO] RUN: <<<response Paris.
+2026-12-25T09:21:09.149 [INFO] RUN: <<<end /home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf
+2026-12-25T09:21:09.149 [INFO] What is the capital ... @temp=0.7: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf temp=0.7 top_p=0.9 top_k=40 num_predict=512 prompt_len=30
+2026-12-25T09:21:16.160 [INFO] RUN: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf quant=Q4_K_M
+2026-12-25T09:21:16.160 [INFO] RUN: params={'temperature': 0.7, 'top_p': 0.9, 'top_k': 40, 'num_predict': 512}
+2026-12-25T09:21:16.160 [INFO] RUN: tokens_in=29 tokens_out=76
+2026-12-25T09:21:16.160 [INFO] RUN: duration_s=7.011
+2026-12-25T09:21:16.160 [INFO] RUN: prompt>>> What is the capital of France?
+2026-12-25T09:21:16.160 [INFO] RUN: <<<response The capital of France is **Paris**.
+
+It's the country's largest city, located in the north-central region along the Seine River, and serves as France's political, cultural, and economic center.
+2026-12-25T09:21:16.160 [INFO] RUN: <<<end /home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf
+2026-12-25T09:21:16.160 [INFO] What is the capital ... @temp=1.0: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf temp=1.0 top_p=0.9 top_k=40 num_predict=512 prompt_len=30
+2026-12-25T09:21:24.765 [INFO] RUN: model=/home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf quant=Q4_K_M
+2026-12-25T09:21:24.765 [INFO] RUN: params={'temperature': 1.0, 'top_p': 0.9, 'top_k': 40, 'num_predict': 512}
+2026-12-25T09:21:24.765 [INFO] RUN: tokens_in=29 tokens_out=95
+2026-12-25T09:21:24.765 [INFO] RUN: duration_s=8.604
+2026-12-25T09:21:24.765 [INFO] RUN: prompt>>> What is the capital of France?
+2026-12-25T09:21:24.765 [INFO] RUN: <<<response The capital of France is **Paris**.
+
+It's the country's largest city, located in the north-central region along the Seine River, and serves as France's political, cultural, and economic center. Known for landmarks like the Eiffel Tower, the Louvre, and Notre-Dame Cathedral, Paris is home to roughly 2 million people in the city proper, with over 12 million in the broader metropolitan area.
+2026-12-25T09:21:24.765 [INFO] RUN: <<<end /home/coder/aidata/models/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf
+2026-12-25T09:21:24.765 [INFO] SUMMARY: wrote /home/coder/DroidTown/tools/logs/tune-summary-20261225-091742.json (9 runs)
+2026-12-25T09:21:24.765 [INFO] LOGGER: session ended, duration=0:03:42.378000

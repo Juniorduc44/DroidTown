@@ -7,7 +7,6 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR.parent / "shared"))
 
-from langchain_ollama import ChatOllama
 from langchain.agents import create_agent
 from langchain_core.tools import tool
 from rich.console import Console
@@ -15,7 +14,7 @@ from rich.panel import Panel
 from rich.markdown import Markdown
 from model_select import select_model
 from runtime import get_llm, print_runtime_banner
-from token_counter import SessionCounter, OllamaTokenCallback, print_token_bar, print_token_summary
+from token_counter import SessionCounter, TokenCallback, print_token_bar, print_token_summary
 
 console = Console()
 
@@ -215,9 +214,8 @@ TOOLS = [
 ]
 
 
-def build_agent(model_name: str):
-    """Create the agent with the selected model."""
-    llm = ChatOllama(model=model_name, temperature=0.0)
+def build_agent(llm):
+    """Create the agent with the selected LLM (any backend)."""
     return create_agent(
         model=llm,
         tools=TOOLS,
@@ -252,15 +250,15 @@ if __name__ == "__main__":
     print_runtime_banner()
     llm = get_llm(droid="cli")
     if llm is None:
-        console.print("[cyan]Running in Claude Code mode — no Ollama agent needed.[/cyan]")
+        console.print("[cyan]Claude Code runtime — the CLI droid is loaded from .factory/droids/cli.md.[/cyan]")
         sys.exit(0)
 
     counter  = SessionCounter()
-    callback = OllamaTokenCallback(counter)
+    callback = TokenCallback(counter)
     model_name = os.environ.get("DROIDTOWN_MODEL", "")
     llm.callbacks = [callback]
 
-    agent = create_agent(model=llm, tools=TOOLS, system_prompt=SYSTEM_PROMPT)
+    agent = build_agent(llm)
 
     if len(sys.argv) > 1:
         run_task(agent, " ".join(sys.argv[1:]), counter)

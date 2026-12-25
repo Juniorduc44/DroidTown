@@ -1,0 +1,8 @@
+# DroidTown — root-level convenience requirements file
+# Installs the same dependencies used by every agent (see agents/requirements.txt).
+#
+# Usage (from this folder, inside agents/venv):
+#   pip install -r requirements.txt
+#
+# One-click alternative: ./setup.sh  (creates the venv, installs deps, symlinks cli/browser globally)
+-r agents/requirements.txt

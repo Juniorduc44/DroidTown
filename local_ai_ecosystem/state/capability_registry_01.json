@@ -1,0 +1,83 @@
+{
+  "registry_id": "capability_registry_01",
+  "created": "2026-12-25",
+  "capabilities": [
+    {
+      "id": "cap-ollama-chat",
+      "name": "Ollama chat (qwen3:1.7b)",
+      "endpoint": "http://localhost:11434",
+      "status": "available",
+      "notes": "Responsive; only model pulled"
+    },
+    {
+      "id": "cap-llama-server-qwen4-35b",
+      "name": "Qwen 4 35B Q4_K_M via llama-server",
+      "endpoint": "http://localhost:11435/v1",
+      "status": "partial",
+      "notes": "CPU-only, ~5 tok/s, 0% GPU, 124 MiB VRAM; model too large for 16 GB VRAM"
+    },
+    {
+      "id": "cap-cli-agent",
+      "name": "CLI agent",
+      "path": "agents/cli/agent.py",
+      "entrypoint": "cli",
+      "status": "available"
+    },
+    {
+      "id": "cap-security-scanner",
+      "name": "Security scanner / reviewer",
+      "path": "agents/security/",
+      "entrypoint": "scan",
+      "status": "available"
+    },
+    {
+      "id": "cap-gpu-diagnostics",
+      "name": "GPU diagnostics / tuning",
+      "path": "agents/gpu/agent.py",
+      "entrypoint": "gpu-optimize",
+      "status": "available"
+    },
+    {
+      "id": "cap-browser-automation",
+      "name": "Browser automation",
+      "stack": "browser-use-sdk + Xvfb :99 + x11vnc :5900",
+      "status": "available"
+    },
+    {
+      "id": "cap-blender-headless",
+      "name": "Blender headless automation",
+      "path": "/home/coder/aidata/blender/blender-5.3.1-linux-x64/blender",
+      "status": "available",
+      "notes": "bpy OK, CPU render only (no OptiX/CUDA libs)"
+    },
+    {
+      "id": "cap-research-web",
+      "name": "Research / web fetch",
+      "status": "available"
+    },
+    {
+      "id": "cap-git",
+      "name": "Git version control",
+      "branch": "claude",
+      "remote": "origin git@github.com:Juniorduc44/DroidTown.git",
+      "status": "available"
+    },
+    {
+      "id": "cap-local-training",
+      "name": "Local fine-tuning / training",
+      "status": "unavailable",
+      "notes": "No PyTorch, no CUDA toolkit"
+    },
+    {
+      "id": "cap-docker",
+      "name": "Docker containers",
+      "status": "unavailable",
+      "notes": "Docker not installed"
+    }
+  ],
+  "gaps": [
+    "GPU VRAM (16 GB) too small for Qwen 4 35B — cap local GPU models at ~13B Q4",
+    "No PyTorch / CUDA toolkit — no local training",
+    "Ollama catalog minimal — only qwen3:1.7b"
+  ]
+}

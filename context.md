@@ -4,17 +4,18 @@ Shared state visible to all droids and Claude Code. Updated by droids after comp
 
 ## Active tasks
 
-_None in progress._
+- Qwen 4 35B local tuning: COMPLETE — AtomicChat Q4_K_M GGUF (2 shards, ~36 GB) at ~/aidata/models/; served via llama-server on :11435 (Ollama `ollama create` blocked by split-GGUF shard-count bug); 9-run temperature matrix (0.3/0.7/1.0 × 3 prompts) executed and logged; summary at tools/logs/tune-summary-20261225-091742.json
+- Local AI Ecosystem directive Phases 0-10: Phase 0 COMPLETE — hardware_audit_01.md, capability_matrix_01.md, baseline_test_plan_01.md + test-baseline-01.md executed (all pass) under local_ai_ecosystem/; Qwen 4 35B confirmed CPU-only (~5 tok/s, 0% GPU); no PyTorch/CUDA toolkit — gaps logged. Phase 1 starting.
 
 ## Last droid activity
 
 | Droid | Last task | Status | Output location |
 |-------|-----------|--------|-----------------|
 | reviewer | — | idle | — |
-| cli | — | idle | — |
+| cli | Built ./setup.sh one-click setup: venv at agents/venv, deps at agents/requirements.txt + root requirements.txt, global cli/browser installs; ./cli, ./scan, ./browser, ./gpu-optimize all launch from root; global cli works from any folder | idle | setup.sh, requirements.txt, agents/venv |
 | browser | — | idle | — |
-| gpu | — | idle | — |
-| planner | — | idle | — |
+| gpu | Verified GPU detection (NVIDIA GeForce RTX 4090 Laptop GPU, CUDA available, recommended qwen3:14b/llama3.1:13b/mistral:12b) | idle | agents/shared/gpu_detect.py |
+| planner | Local AI Ecosystem directive Phase 0 complete: hardware audit + capability matrix + baseline test plan written + executed (all pass); Phase 1 (research/architecture/implementation plan) starting | in progress | local_ai_ecosystem/ |
 | researcher | — | idle | — |
 
 ## Environment snapshot
@@ -30,6 +31,11 @@ _None in progress._
 ## Droid handoff log
 
 _Droids append here when passing work to another droid._
+
+- planner → (complete) Multi-environment dynamic AI support: plan written to Documents/multi-environment-ai-plan.md, all steps executed. cli/scan verified under Claude Code; DROIDTOWN_MODEL_DIRS manual path works; GPU detection OK; fixed backend.py menu_label property bug and scan.py None check.
+- planner → (complete) Qwen 4 35B local tuning: AtomicChat Q4_K_M GGUF served via llama-server:11435 (ollama create blocked by split-GGUF shard bug); tune_qwen4.py rewritten for llama-server OpenAI API; 9-run temperature matrix executed & logged; summary at tools/logs/tune-summary-20261225-091742.json
+- planner → (complete) setup.sh one-click: venv at agents/venv, requirements installed, cli/browser symlinked to ~/.local/bin; ./cli, ./scan, ./browser verified from root; ~/.local/bin on PATH
+- planner → (complete) Local AI Ecosystem Phase 0: hardware_audit_01.md, capability_matrix_01.md, baseline_test_plan_01.md written; all baseline tests pass (cli/browser/gpu-optimize entrypoints, Ollama :11434 qwen3:1.7b, llama-server :11435 Qwen 4 35B, Blender headless, VNC, venv imports); torch/Docker absent — gaps logged
 
 ---
 

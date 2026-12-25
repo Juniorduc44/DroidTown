@@ -10,6 +10,12 @@ ollama==0.6.1
 # Beautiful terminal output and reports
 rich==13.9.4
 
+# Claude API (Anthropic-compatible, incl. local NIM gateways)
+langchain-anthropic==1.4.0
+
+# OpenAI-compatible servers (llama.cpp, TGI, vLLM, NIM)
+langchain-openai==1.1.12
+
 # Gemini API
 langchain-google-genai>=2.0.0
 

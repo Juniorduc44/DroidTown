@@ -1,0 +1,3 @@
+2026-12-25T06:23:26.478 [INFO] LOGGER: session started: smoke -> tools/logs/20261225-062326-smoke.log
+2026-12-25T06:23:26.478 [INFO] SMOKE: logger works
+2026-12-25T06:23:26.478 [INFO] LOGGER: session ended, duration=0:00:00.000105

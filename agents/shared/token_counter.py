@@ -2,19 +2,21 @@
 DroidTown session token counter.
 
 Tracks tokens in (prompt) and tokens out (completion) across all agent
-calls in a single CLI session. Works with Ollama local and Ollama cloud.
+calls in a single CLI session — Ollama, Anthropic-compatible, Gemini, and
+OpenAI-compatible backends alike.
 
-Ollama returns eval_count (tokens generated) and prompt_eval_count
-(prompt tokens) on every /api/chat response. We capture these via a
-LangChain callback handler and accumulate them into a SessionCounter.
+Backends return token usage in generation_info.usage_metadata / .usage on
+each generation (input_tokens/output_tokens or provider-specific keys such
+as prompt_eval_count / eval_count). We capture these via a LangChain
+callback handler and accumulate them into a SessionCounter.
 
 Usage:
-    from token_counter import SessionCounter, OllamaTokenCallback, print_token_summary
+    from token_counter import SessionCounter, TokenCallback, print_token_summary
 
     counter  = SessionCounter()
-    callback = OllamaTokenCallback(counter)
+    callback = TokenCallback(counter)
 
-    llm = ChatOllama(model=..., callbacks=[callback])
+    llm = build_llm(model, callbacks=[callback])  # any backend: Ollama, Anthropic, Gemini, OpenAI
     # ... run agent normally ...
 
     print_token_summary(counter)   # print at end of session
@@ -55,13 +57,15 @@ class SessionCounter:
         return round(self.tokens_out / elapsed, 1) if elapsed > 0 else 0.0
 
 
-class OllamaTokenCallback(BaseCallbackHandler):
+class TokenCallback(BaseCallbackHandler):
     """
-    LangChain callback that reads Ollama token usage from LLMResult metadata.
+    LangChain callback that reads token usage from LLMResult metadata.
 
     Ollama populates usage_metadata on each generation with:
       - input_tokens  (prompt_eval_count)
       - output_tokens (eval_count)
+    Anthropic-compatible and Gemini backends populate input_tokens /
+    output_tokens in the same field.
     """
 
     def __init__(self, counter: SessionCounter):
@@ -102,6 +106,10 @@ class OllamaTokenCallback(BaseCallbackHandler):
             if meta:
                 self.counter.tokens_in  += int(meta.get("input_tokens",  0))
                 self.counter.tokens_out += int(meta.get("output_tokens", 0))
+
+
+# Backward-compatible alias
+OllamaTokenCallback = TokenCallback
 
 
 def _make_counter_table(counter: SessionCounter, model: str = "") -> Table:
