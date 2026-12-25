@@ -347,17 +347,15 @@ def print_discovery_table(models: list[DiscoveredModel]) -> None:
     table.add_column("Source", style="dim")
     table.add_column("Details", style="dim")
 
-    for i, (backend, items) in enumerate(grouped.items(), 1):
-        for j, m in enumerate(items):
-            num = str(i) if j == 0 else ""
-            details = []
-            if m.size_hint:
-                details.append(m.size_hint)
-            if m.context:
-                details.append(f"ctx {m.context}")
-            if not m.has_tools:
-                details.append("no tools")
-            table.add_row(num, BACKEND_LABELS[backend], m.menu_label, m.source, " · ".join(details))
+    for idx, m in enumerate(models, 1):
+        details = []
+        if m.size_hint:
+            details.append(m.size_hint)
+        if m.context:
+            details.append(f"ctx {m.context}")
+        if not m.has_tools:
+            details.append("no tools")
+        table.add_row(str(idx), BACKEND_LABELS[m.backend], m.menu_label, m.source, " · ".join(details))
 
     console.print(table)
     console.print()
