@@ -3,21 +3,19 @@
   "created": "2026-12-25",
   "project": "DroidTown Local AI Ecosystem",
   "directive": "local_ai_ecosystem_directive_01.md",
-  "current_phase": 1,
+  "current_phase": 4,
   "phase_status": {
-    "0": { "name": "hardware_environment_audit", "status": "complete", "deliverables": ["docs/hardware_audit_01.md", "docs/capability_matrix_01.md", "docs/baseline_test_plan_01.md"], "notes": "Qwen 4 35B confirmed CPU-only via llama-server:11435 (~5 tok/s, 0% GPU); Ollama :11434 has qwen3:1.7b only; no PyTorch/CUDA toolkit; Blender headless OK; VNC up" },
+    "0": { "name": "hardware_environment_audit", "status": "complete", "deliverables": ["docs/hardware_audit_01.md", "docs/capability_matrix_01.md", "docs/baseline_test_plan_01.md"], "notes": "Qwen 4 35B confirmed CPU-only via llama-server:11435 (~5 tok/s, 0% GPU); Ollama :11434 has qwen3:1.7b only; no PyTorch/CUDA toolkit; Blender headless OK; VNC stack installed" },
     "1": { "name": "research_architecture_implementation_plan", "status": "complete", "deliverables": ["docs/research_01.md", "docs/model_compatibility_01.md", "docs/architecture_01.md", "docs/implementation_plan_01.md"], "notes": "Muse Glimmer 1.5 30B evaluated (fits only with no KV-cache headroom — deferred); qwen3:14b Q4_K_M selected for GPU-accelerated primary inference on Ollama:11434; fine-tuning deferred (no PyTorch/CUDA toolkit); BM25 RAG baseline first" },
     "2": { "name": "model_deployment_optimization", "status": "complete", "deliverables": ["state/qwen3-14b-benchmark-01.json"], "notes": "qwen3:14b Q4_K_M pulled into Ollama:11434 with OLLAMA_NUM_GPU=-1; 100% GPU offload, 9.3 GB VRAM, ~22.7 tok/s approx vs Qwen4-35B CPU baseline ~5 tok/s; benchmark saved" },
-    "3": { "name": "universal_headless_tool_architecture", "status": "in_progress" },
-    "2": { "name": "model_deployment_optimization", "status": "pending" },
-    "3": { "name": "local_training_finetuning", "status": "pending" },
-    "4": { "name": "rag_pipeline", "status": "pending" },
-    "5": { "name": "mcp_integration", "status": "pending" },
-    "6": { "name": "coding_agent_workflow", "status": "pending" },
-    "7": { "name": "headless_blender_automation", "status": "pending" },
-    "8": { "name": "vnc_desktop_automation", "status": "pending" },
-    "9": { "name": "monitoring_observability", "status": "pending" },
-    "10": { "name": "final_report_delivery", "status": "pending" }
+    "3": { "name": "universal_headless_tool_architecture", "status": "complete", "deliverables": ["inference/__init__.py", "inference/clients.py", "core/__init__.py", "core/orchestrator.py", "tools/blender_runner.py", "tools/vnc_runner.py", "tools/rag_query.py"], "notes": "OllamaClient/LlamaServerClient with InferenceError; orchestrator routing (qwen3:14b GPU default, Qwen4-35B CPU reasoning on demand, sensitive kinds never silently fall back), structured JSON extraction with fence stripping; qwen3 thinking/content field handling fixed; blender quick_test exit 0; VNC geometry query validated end-to-end; BM25 RAG smoke tests pass" },
+    "4": { "name": "local_training_finetuning", "status": "pending", "notes": "deferred — no PyTorch/CUDA toolkit; BM25 RAG baseline first, sentence-transformers only if measured insufficient" },
+    "5": { "name": "rag_pipeline", "status": "pending", "notes": "tools/rag_query.py written over knowledge_base/; baseline retrieval not yet measured" },
+    "6": { "name": "mcp_integration", "status": "pending", "notes": "optional integration layer per architecture_01.md" },
+    "7": { "name": "coding_agent_workflow", "status": "pending", "notes": "headless software engineering workflow templates" },
+    "8": { "name": "headless_blender_automation", "status": "pending", "notes": "parametric asset + scene with dimensional validation" },
+    "9": { "name": "vnc_desktop_automation", "status": "pending", "notes": "Xvfb :99 + x11vnc :5900 (localhost, nopw) verified — window search + geometry query OK; graphical fallback test pending" },
+    "10": { "name": "monitoring_observability_final_report", "status": "pending", "notes": "benchmarks & acceptance testing; final_report_01.md delivery" }
   },
   "environment": {
     "os": "Debian GNU/Linux 13 trixie",
@@ -25,16 +23,16 @@
     "ram_gb": 62,
     "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU, 16 GB VRAM, driver 620.85.02",
     "python": "3.13.5, venv at agents/venv",
-    "ollama": "localhost:11434, qwen3:1.7b",
-    "llama_server": "localhost:11435, Qwen4-35B-A3B Q4_K_M CPU-only",
-    "vnc": "Xvfb :99 + x11vnc :5900",
-    "blender": "5.3.1 headless OK",
+    "ollama": "localhost:11434, qwen3:14b Q4_K_M (100% GPU) + qwen3:1.7b",
+    "llama_server": "localhost:11435, Qwen4-35B-A3B Q4_K_M CPU-only (no model loaded)",
+    "vnc": "Xvfb :99 + x11vnc :5900 (localhost, nopw) verified — window search + geometry query OK",
+    "blender": "5.3.1 headless OK (quick_test exit 0)",
     "docker": "not installed",
     "torch": "not installed"
   },
   "git": {
     "branch": "claude",
     "remote": "origin git@github.com:Juniorduc44/DroidTown.git",
-    "uncommitted": true
+    "uncommitted": false
   }
 }

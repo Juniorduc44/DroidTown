@@ -64,10 +64,12 @@ def main():
             if first_token is None:
                 first_token = time.time()
             msg = chunk.get("message", {})
-            content = msg.get("content", "")
-            if content:
-                text += content
-                tokens += len(content.split())
+            content = msg.get("content", "") or ""
+            thinking = msg.get("thinking", "") or ""
+            piece = thinking + content
+            if piece:
+                text += piece
+                tokens += len(piece.split())
             if chunk.get("done"):
                 break
     except Exception as exc:  # noqa: BLE001
