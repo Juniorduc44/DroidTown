@@ -5,7 +5,7 @@ Shared state visible to all droids and Claude Code. Updated by droids after comp
 ## Active tasks
 
 - Qwen 4 35B local tuning: COMPLETE — AtomicChat Q4_K_M GGUF (2 shards, ~36 GB) at ~/aidata/models/; served via llama-server on :11435 (Ollama `ollama create` blocked by split-GGUF shard-count bug); 9-run temperature matrix (0.3/0.7/1.0 × 3 prompts) executed and logged; summary at tools/logs/tune-summary-20261225-091742.json
-- Local AI Ecosystem directive Phases 0-10: Phase 0 COMPLETE — hardware_audit_01.md, capability_matrix_01.md, baseline_test_plan_01.md + test-baseline-01.md executed (all pass) under local_ai_ecosystem/; Qwen 4 35B confirmed CPU-only (~5 tok/s, 0% GPU); no PyTorch/CUDA toolkit — gaps logged. Phase 1 starting.
+- Local AI Ecosystem directive Phases 0-10: Phase 0 COMPLETE (hardware audit, capability matrix, baseline test plan, all tests pass); Phase 1 COMPLETE — docs/research_01.md, model_compatibility_01.md, architecture_01.md, implementation_plan_01.md written; Qwen 4 35B CPU-only confirmed; no PyTorch/CUDA toolkit — gaps logged. Phase 2 IN PROGRESS — pulling qwen3:14b into Ollama :11434 for GPU-accelerated primary inference.
 
 ## Last droid activity
 
@@ -15,7 +15,7 @@ Shared state visible to all droids and Claude Code. Updated by droids after comp
 | cli | Built ./setup.sh one-click setup: venv at agents/venv, deps at agents/requirements.txt + root requirements.txt, global cli/browser installs; ./cli, ./scan, ./browser, ./gpu-optimize all launch from root; global cli works from any folder | idle | setup.sh, requirements.txt, agents/venv |
 | browser | — | idle | — |
 | gpu | Verified GPU detection (NVIDIA GeForce RTX 4090 Laptop GPU, CUDA available, recommended qwen3:14b/llama3.1:13b/mistral:12b) | idle | agents/shared/gpu_detect.py |
-| planner | Local AI Ecosystem directive Phase 0 complete: hardware audit + capability matrix + baseline test plan written + executed (all pass); Phase 1 (research/architecture/implementation plan) starting | in progress | local_ai_ecosystem/ |
+| planner | Local AI Ecosystem directive Phase 0 complete + Phase 1 complete (research/architecture/implementation plan docs written); Phase 2 model deployment in progress: pulling qwen3:14b into Ollama :11434 | in progress | local_ai_ecosystem/ |
 | researcher | — | idle | — |
 
 ## Environment snapshot
